@@ -1,0 +1,269 @@
+﻿@using BlockchainModels.Models
+@model ManageLoanModel
+@{
+    ViewBag.Title = "NewLoanApplications";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .hide {
+        visibility: hidden;
+    }
+</style>
+
+@using (Html.BeginForm("NewLoanApplications", "NewLoanApplication", FormMethod.Post,new { id= "target" }))
+{
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="media">
+                <div class="pageicon pull-left">
+                    <i class="fa fa-bank"></i>
+                </div>
+                <div class="media-body">
+                    <ul class="breadcrumb">
+                        <li></li>
+                    </ul>
+                    <h4>
+                        New Loan Application
+                    </h4>
+
+                </div><br>
+            </div>
+        </div>
+        @Html.HiddenFor(Model => Model.borrowerInfo.Id)
+        <div class="contentpanel">
+            <div class="media-options">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label">
+                        Loan Amount Requested
+                    </label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.borrowerInfo.LoanAmountRequested, null, new { @class = "form-control" })
+
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="pull-right">
+
+                            @Html.CheckBoxFor(Model => Model.borrowerInfo.IsBlockChainSaved, new { @class = "hide" }) <span id="chklbl" class="hide">Save in BlockChain</span>
+                            <input type="button" id="btnNext" class="btn btn-primary" onclick="ClientValidation();" value="Update & Next"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-success-alt">
+                <div class="panel-heading">
+                    <div class="panel-btns" style="display: none;">
+                        <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                    </div>
+                    <h3 class="panel-title">
+                        Borrower Information
+                    </h3>
+                </div>
+                <div class="panel-body" style="display: block;">
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Borrower’s Name
+                        </label>
+                        <div class="col-sm-3">
+                            @*<input type="text" placeholder="Borrower’s Name" id="txtPropertyName" class="form-control">*@
+                            @Html.TextBoxFor(model => model.borrowerInfo.BorrowerName, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.BorrowerName)</h6>
+
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Borrower’s TIN/
+                            Social Security Number
+                        </label>
+                        <div class="col-sm-3">
+                            @*<input type="text" placeholder="" id="txtAddress" class="form-control">*@
+                            @Html.TextBoxFor(model => model.borrowerInfo.TinSecurityNo, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.TinSecurityNo)</h6>
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Borrower Type
+                        </label>
+                        <div class="col-sm-3">
+                            @*<input type="text" placeholder="From" id="txtFromYearBuilt" class="form-control">*@
+                            @Html.TextBoxFor(model => model.borrowerInfo.BorrowerType, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.BorrowerType)</h6>
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Borrower’s Address
+                        </label>
+                        <div class="col-sm-3">
+                            @*<input type="text" placeholder="From" id="txtFromYearBuilt" class="form-control">*@
+                            @Html.TextBoxFor(model => model.borrowerInfo.BorrowersAddress, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.BorrowersAddress)</h6>
+                        </div>
+                    </div>
+                </div><!-- panel-body -->
+            </div>
+
+
+            <div class="panel panel-success-alt">
+                <div class="panel-heading">
+                    <div class="panel-btns" style="display: none;">
+                        <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                    </div>
+                    <h3 class="panel-title">
+                        Property Information
+                    </h3>
+                </div>
+                <div class="panel-body" style="display: block;">
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Property Name
+                        </label>
+                        <div class="col-sm-3">
+                            @*<input type="text" placeholder="From" id="txtFromYearBuilt" class="form-control">*@
+                            @Html.TextBoxFor(model => model.borrowerInfo.PropertyName, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.PropertyName)</h6>
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Property Type
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(model => model.borrowerInfo.PropertyType, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.PropertyType)</h6>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Street Address
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(model => model.borrowerInfo.StreetAddress, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.StreetAddress)</h6>
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            City
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(model => model.borrowerInfo.City, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.City)</h6>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            State
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(model => model.borrowerInfo.State, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.State)</h6>
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Zip Code
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(model => model.borrowerInfo.ZipCode, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.ZipCode)</h6>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Year Built
+
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(model => model.borrowerInfo.YearBuilt, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.YearBuilt)</h6>
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Land Area (Sq. Ft.)
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(model => model.borrowerInfo.LandArea, null, new { @class = "form-control" })
+                            <h6>@Html.ValidationMessageFor(model => model.borrowerInfo.LandArea)</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*<div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                        </div>
+                        <h3 class="panel-title">
+                            Property & Borrower Documents
+
+                        </h3>
+                    </div>
+
+                </div>*@
+
+        </div>
+    </div>
+}
+
+<script>
+
+    $(document).ready(function () {
+        if ($("#borrowerInfo_IsBlockChainSaved").prop('checked') == true) {
+            $("#fileUpload").attr("disabled", "disabled");
+            $(':input[type="text"]').prop('disabled', true);
+            $(':input[type="submit"]').prop('disabled', true);
+            $("#borrowerInfo_IsBlockChainSaved").attr("disabled", "disabled");
+
+
+            $("#btnNext").text("Next");
+            jQuery('#borrowerInfo_IsBlockChainSaved').removeClass('hide');
+            jQuery('#chklbl').removeClass('hide');
+
+            var val_loan = $("#borrowerInfo_LoanAmountRequested").val();
+            $("#borrowerInfo_LoanAmountRequested").val(addCommas(val_loan));
+
+            var var_land = $("#borrowerInfo_LandArea").val();
+            $("#borrowerInfo_LandArea").val(addCommas(var_land)); 
+        }
+       
+
+        function addCommas(nStr) {
+            nStr += '';
+            x = nStr.split('.');
+            x1 = x[0];
+            x2 = x.length > 1 ? '.' + x[1] : '';
+            var rgx = /(\d+)(\d{3})/;
+            while (rgx.test(x1)) {
+                x1 = x1.replace(rgx, '$1' + ',' + '$2');
+            }
+            return x1 + x2;
+        }
+    });
+
+
+    function ClientValidation() {
+
+        if ($("#borrowerInfo_LoanAmountRequested").val() == "") {
+            alert("Loan Amount Requested Cannot be blank.");
+            return false;
+        }
+
+        if ($("#borrowerInfo_BorrowerName").val() == "") {
+            alert("Borrower Name Cannot be blank.");
+            return false;
+        }
+
+        if ($("#borrowerInfo_TinSecurityNo").val() == "") {
+            alert("Security Number Cannot be blank.");
+            return false;
+        }
+
+        if ($("#borrowerInfo_PropertyName").val() == "") {
+            alert("Property Name Cannot be blank.");
+            return false;
+        }
+
+
+
+            $("#target").submit();
+
+        
+    }
+</script>

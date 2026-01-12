@@ -1,0 +1,102 @@
+﻿@using BlockchainModels.Models
+@model UserInfo
+@{
+    ViewBag.Title = "UserInformations";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    h6 {
+        color: red;
+        font-size: 10px;
+        margin: 0;
+    }
+</style>
+@using (Html.BeginForm("UserInformations", "UserInformation", FormMethod.Post))
+{
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="pageicon pull-left">
+                <i class="fa fa-home"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li><a href="#"><i class="glyphicon glyphicon-home"></i></a></li>
+                    <li>User Information</li>
+                </ul>
+                <h4>User Information</h4>
+
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+                        @*Publish In Blockchain
+                        @Html.CheckBox("chkPublish")*@
+                        <input type="submit" value="Update" class="btn btn-primary">
+                    </div>
+                </div>
+
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                        </div>
+                        <h3 class="panel-title">User Profile</h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+                        <div style="color:red">@ViewBag.Message</div>
+                        <div class="form-group">
+                            <label class="col-sm-1 control-label">UserName</label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(model => model.UserName, null, new { @class = "form-control" })
+                                <h6>@Html.ValidationMessageFor(model => model.UserName)</h6>
+                            </div>
+                            <label class="col-sm-1 control-label">Employee Id</label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(model => model.EmployeeId, null, new { @class = "form-control" })
+                                <h6>@Html.ValidationMessageFor(model => model.EmployeeId)</h6>
+                            </div>
+                            <label class="col-sm-1 control-label">Email Id</label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(model => model.EmailId, null, new { @class = "form-control" })
+                                <h6>@Html.ValidationMessageFor(model => model.EmailId)</h6>
+                            </div>
+                            <label class="col-sm-1 control-label">Department</label>
+                            <div class="col-sm-2">
+                                @Html.DropDownListFor(model => model.Department, new List<SelectListItem>{
+                                   new SelectListItem{ Text="Administration", Value = "1" },
+                                   new SelectListItem{ Text="Manager", Value = "2" },
+                                   new SelectListItem{ Text="Analysts", Value = "3" },
+                                   new SelectListItem{ Text="Reporting", Value = "4" },
+                           }, new { @class = "form-control" })
+                                <h6>@Html.ValidationMessageFor(model => model.Department)</h6>
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+                            <label class="col-sm-1 control-label">Office Phone</label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(model => model.OfficePhone, null, new { @class = "form-control" })
+                                <h6>@Html.ValidationMessageFor(model => model.OfficePhone)</h6>
+                            </div>
+                            <label class="col-sm-1 control-label">Mobile</label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(model => model.Mobile, null, new { @class = "form-control" })
+                                <h6>@Html.ValidationMessageFor(model => model.Mobile)</h6>
+                            </div>
+                            <label class="col-sm-1 control-label">Password</label>
+                            <div class="col-sm-2">
+                                @Html.PasswordFor(model => model.Password, new { @class = "form-control" })
+                                <h6>@Html.ValidationMessageFor(model => model.Password)</h6>
+                            </div>
+                            @*<label class="col-sm-1 control-label">Confirm Password</label>
+                            <div class="col-sm-2">
+                                @Html.PasswordFor(model => model.ConfirmPassword, new { @class = "form-control" })
+                                <h6>@Html.ValidationMessageFor(model => model.ConfirmPassword)</h6>
+                            </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

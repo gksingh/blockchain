@@ -1,0 +1,61 @@
+﻿<ul class="nav nav-pills nav-stacked">
+    @*<li class="" id="Dashboards">
+            <a href="@Url.Action("Dashboards","Dashboard",new { area = "Dashboard" })">
+                <i class="fa fa-home"></i> <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="parent " id="Search">
+            <a href="#"><i class="glyphicon glyphicon-search"></i> <span>Search</span></a>
+            <ul class="children">
+                <li id="SearchByPropertys"><a href="@Url.Action("SearchByPropertys","SearchByProperty",new { area = "SearchBy" })"><i class="fa fa-caret-right"></i> Search By Property</a> </li>
+                <li id="SearchByBorrowers"><a href="@Url.Action("SearchByBorrowers","SearchByProperty",new { area = "SearchBy" })"><i class="fa fa-caret-right"></i> Search By Borrower</a></li>
+            </ul>
+        </li>*@
+
+    <li class="" id="ManageLoanApplications">
+        <a href="@Url.Action("ManageLoanApplications","ManageLoanApplication",new { area = "Bank" })">
+            <i class="fa fa-building-o"></i> <span> Manage Loan Applications</span>
+        </a>
+    </li>
+
+
+
+    @if (ViewBag.LoanId != null)
+    {
+        <li class="parent Information" id="BorrowerPropertyDetails">
+            <a href="#">
+                <i class="fa fa-edit"></i> <span>Manage Information</span>
+            </a>
+            <ul class="children">
+                @*<li id="BorrowerInformations"><a href="@Url.Action("BorrowerList","BorrowerInformation",new { area = "BorrowerInformation" })"><i class="fa fa-caret-right"></i>Borrower Information</a></li>*@
+
+                @*<li id="SupportedDocuments"><a href="@Url.Action("SupportedDocumentList","SupportedDocument",new { area = "SupportedDocuments" })"><i class="fa fa-caret-right"></i>Supported Document</a></li>*@
+                <li class="parent ">
+                    <a href="#"><span class="fa fa-caret-right"> UW Information</span></a>
+                    <ul class="children nested">
+                        <li id="PropertyInformations"><a href="@Url.Action("PropertyInformations", "PropertyInformation", new { area = "PropertyInformation",id=@ViewBag.LoanId })"><i class="fa fa-caret-right"></i>Property Information</a></li>
+                        <li id="DealsDetails"><a href="@Url.Action("DealsDetails", "DealsDetail", new { area = "UWInformation" ,id=@ViewBag.LoanId })"><i class="fa fa-caret-right"></i>Deal Details</a></li>
+                        <li id="Underwritings"><a href="@Url.Action("Underwritings", "Underwriting", new { area = "UWInformation" ,id=@ViewBag.LoanId })"><i class="fa fa-caret-right"></i>Underwriting</a></li>
+                        <li id="UWIncome"><a href="@Url.Action("UWIncome", "Underwriting", new { area = "UWInformation",id=@ViewBag.LoanId  })"><i class="fa fa-caret-right"></i>UnderwritingIncome</a></li>
+                        <li id="RentRolls"><a href="@Url.Action("RentRolls", "RentRoll", new { area = "UWInformation",id=@ViewBag.LoanId  })"><i class="fa fa-caret-right"></i>Rent Roll</a></li>
+                        <li id="ExpenseReimbs"><a href="@Url.Action("ExpenseReimbs", "ExpenseReimb", new { area = "UWInformation" ,id=@ViewBag.LoanId })"><i class="fa fa-caret-right"></i>Expense Reimb.</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+        </li>
+    }
+    <li id="Logs"><a href="@Url.Action("Logs", "Log", new { area = "Logs" })"><i class="fa fa-history"></i>Logs</a></li>
+    <li id="LogsMsg"><a href="@Url.Action("LogMsgs", "LogMsg", new { area = "Logs" })"><i class="fa fa-history"></i>Logs Msg</a></li>
+
+
+    @*<li class="parent Users">
+        <a href="#"><i class="glyphicon glyphicon-user"></i> <span>Manage Users</span></a>
+        <ul class="children">
+            <li id="UserInformations"><a href="@Url.Action("UserList","UserInformation",new { area = "ManageUser" })"><i class="fa fa-caret-right"></i>User Information</a></li>
+            <li id="Role"><a href="@Url.Action("Roles","Role",new { area = "ManageUser" })"><i class="fa fa-caret-right"></i>Roles</a></li>
+        </ul>
+        </li>*@
+    @*<li><a href="#"><i class="glyphicon glyphicon-user"></i> <span>Profile</span></a>*@
+</ul>

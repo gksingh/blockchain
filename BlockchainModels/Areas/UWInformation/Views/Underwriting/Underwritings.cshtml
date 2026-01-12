@@ -1,0 +1,499 @@
+﻿@using BlockchainModels.Models
+@model UWUnderwriting
+@{
+    ViewBag.Title = "Underwritings";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("Underwritings", "Underwriting", FormMethod.Post, new { Id = @ViewBag.LoanId, enctype = "multipart/form-data" }))
+{
+
+<div class="mainpanel">
+    <div class="pageheader">
+        <div class="media">
+            <div class="pageicon pull-left">
+                <i class="fa fa-building-o"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>UnderWriting</h4>
+            </div>
+        </div>
+    </div>
+    @if (ViewBag.result == "Record Saved Successfully!")
+    {
+        <div class="col-sm-7" style="margin-left:400px; color:green;">@ViewBag.result</div>
+    }
+    else if (ViewBag.result == "Record Saving Fails!")
+    {
+        <div class="col-sm-7" style="margin-left:400px; color:red;">@ViewBag.result</div>
+    }
+    <div class="contentpanel">
+        <div class="media-options">
+            <div class="pull-right">
+                @Html.CheckBoxFor(model => model.IsBlockChainSaved) Save in Block chain
+                <input type="submit" value="Update" class="btn btn-primary" />
+            </div>
+        </div>
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">Underwriting</h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                @*<div style="padding-bottom:10px;">
+                    File Name:  @Html.TextBoxFor(m => m.FileNo)
+                </div>*@
+                <div class="table-responsive">
+
+                    <table class="table table-success mb30 table-bordered">
+                        <tbody>
+                            <tr>
+                                <td>Property Name</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.PropertyName)
+                                        @Html.ValidationMessageFor(m => m.PropertyName, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>UW Gross Rent (psf)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UWgrossRent)
+                                        @Html.ValidationMessageFor(m => m.UWgrossRent, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Loan Purpose</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @*@Html.TextBoxFor(m => m.LoanPurpose)
+                                        @Html.ValidationMessageFor(m => m.LoanPurpose, "", new { @class = "text-danger" })*@
+                                        @(Html.Kendo().DropDownList()
+           .Name("LoanPurpose")
+           .HtmlAttributes(new { @class = "form-control" })
+           .OptionLabel("Select Option")
+           .DataTextField("OptionName")
+           .DataValueField("Id")
+           .DataSource(source =>
+           {
+               source.Read(read =>
+               {
+                   read.Action("GetLoanPurposeList", "Underwriting");
+               });
+           })
+
+                                        )
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Property Address</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.PropertyAddress)
+                                        @Html.ValidationMessageFor(m => m.PropertyAddress, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>UW Operating Expenses (psf)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UWOperatingExpenses)
+                                        @Html.ValidationMessageFor(m => m.UWOperatingExpenses, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Existing Debt</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ExistingDebt)
+                                        @Html.ValidationMessageFor(m => m.ExistingDebt, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>City</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.City)
+                                        @Html.ValidationMessageFor(m => m.City, "", new { @class = "text-danger" })
+                                        @*@(Html.Kendo().DropDownList()
+                                                   .Name("City")
+                                                   .HtmlAttributes(new { @class = "form-control" })
+                                                   .OptionLabel("Select Option")
+                                                   .DataTextField("Name")
+                                                   .DataValueField("Id")
+                                                   .DataSource(source =>
+                                                   {
+                                                       source.Read(read =>
+                                                       {
+                                                           read.Action("GetCityList", "Underwriting");
+                                                       });
+                                                   })
+                                            )*@
+                                    </div>
+                                </td>
+                                <td>UW Vacancy</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UWVacancy)
+                                        @Html.ValidationMessageFor(m => m.UWVacancy, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Purchase Price</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.PurchasePrice)
+                                        @Html.ValidationMessageFor(m => m.PurchasePrice, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Property Type</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @*@Html.TextBoxFor(m => m.PropertyType)
+                                            @Html.ValidationMessageFor(m => m.PropertyType, "", new { @class = "text-danger" })*@
+                                        @(Html.Kendo().DropDownList()
+                   .Name("PropertyType")
+                   .HtmlAttributes(new { @class = "form-control" })
+                   .OptionLabel("Select Option")
+                   .DataTextField("OptionName")
+                   .DataValueField("Id")
+                   .DataSource(source =>
+                   {
+                       source.Read(read =>
+                       {
+                           read.Action("GetPropertyTypeList", "Underwriting");
+                       });
+                   })
+
+                                        )
+                                    </div>
+                                </td>
+                                <td>UW Replacement Reserve (psf)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UWReplacementReserve)
+                                        @Html.ValidationMessageFor(m => m.UWReplacementReserve, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Proposed Closing Date</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @*@Html.TextBoxFor(m => m.ProposedClosingDate, new { @placeholder = "mm/dd/yyyy" })*@
+                                        @(Html.Kendo().DatePicker()
+               .Name("ProposedClosingDate")
+               .HtmlAttributes(new { @class = "form-control", title = "datepicker", @placeholder = "mm/dd/yyyy" })
+                                        )
+                                        @*<input type="text" class="form-control" placeholder="mm/dd/yyyy" id="datepicker-inline">*@
+                                        @Html.ValidationMessageFor(m => m.ProposedClosingDate, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Tenancy Type</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @*@Html.TextBoxFor(m => m.TenancyType)
+                                            @Html.ValidationMessageFor(m => m.TenancyType, "", new { @class = "text-danger" })*@
+                                        @(Html.Kendo().DropDownList()
+                   .Name("TenancyType")
+                   .HtmlAttributes(new { @class = "form-control" })
+                   .OptionLabel("Select Option")
+                   .DataTextField("OptionName")
+                   .DataValueField("Id")
+                   .DataSource(source =>
+                   {
+                       source.Read(read =>
+                       {
+                           read.Action("GetTenancyTypeList", "Underwriting");
+                       });
+                   })
+
+                                        )
+                                    </div>
+                                </td>
+                                <td>UW TI/LC (psf)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UWTILC)
+                                        @Html.ValidationMessageFor(m => m.UWTILC, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Year Built</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.YearBuilt)
+                                        @Html.ValidationMessageFor(m => m.YearBuilt, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>UW NOI (psf)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UWNOI)
+                                        @Html.ValidationMessageFor(m => m.UWNOI, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Borrower Contact</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.BorrowerContact)
+                                        @Html.ValidationMessageFor(m => m.BorrowerContact, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Net Rentable Square Feet; Total # of Units</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.NetRentableSqFt)
+                                        @Html.ValidationMessageFor(m => m.NetRentableSqFt, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>UW NCF (psf)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UWNCF)
+                                        @Html.ValidationMessageFor(m => m.UWNCF, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Phone #</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.Phone)
+                                        @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Recommended Loan/psf</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.RecommendedLoan, new { @class = "form-control" })
+
+
+                                            @Html.ValidationMessageFor(m => m.RecommendedLoan, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.RecommendedLoan, new { @class = "form-control" })
+
+
+                                            @Html.ValidationMessageFor(m => m.RecommendedLoan, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Underwritten Value</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UnderwrittenValue)
+                                        @Html.ValidationMessageFor(m => m.UnderwrittenValue, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Term(years)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.Term)
+                                        @Html.ValidationMessageFor(m => m.Term, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Actual DSCR on CFBDS;Actual DSCR on NOI</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.ActualDscronCFBDS, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(m => m.ActualDscronCFBDS, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.ActualDscronCFBDS, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(m => m.ActualDscronCFBDS, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Underwritten Value psf</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UnderwrittenValuepsf)
+                                        @Html.ValidationMessageFor(m => m.UnderwrittenValuepsf, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Amortization(years)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.Amortization)
+                                        @Html.ValidationMessageFor(m => m.Amortization, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Actual LTV</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ActualLTV)
+                                        @Html.ValidationMessageFor(m => m.ActualLTV, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Underwritten Cap Rate</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.UnderwrittenCapRate)
+                                        @Html.ValidationMessageFor(m => m.UnderwrittenCapRate, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Index Type</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.IndexType)
+                                        @Html.ValidationMessageFor(m => m.IndexType, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td>CFBDS @@ Req. Min DSCR</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.CFBDSReqMinDSCR)
+                                        @Html.ValidationMessageFor(m => m.CFBDSReqMinDSCR, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Quoted Spread</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.QuotedSpread)
+                                        @Html.ValidationMessageFor(m => m.QuotedSpread, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Req. Minimum DSCR</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ReqMinDSCR)
+                                        @Html.ValidationMessageFor(m => m.ReqMinDSCR, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td>Total Interest Rate</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.TotalInterestRate)
+                                        @Html.ValidationMessageFor(m => m.TotalInterestRate, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Req. Maximum LTV</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ReqMaxLTV)
+                                        @Html.ValidationMessageFor(m => m.ReqMaxLTV, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td>Loan Balance @@ Maturity</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.LoanBalMaturity)
+                                        @Html.ValidationMessageFor(m => m.LoanBalMaturity, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Loan @@ Minimum DSCR/psf</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.LoanMinDSCR, new { @class="form-control"})
+                                            @Html.ValidationMessageFor(m => m.LoanMinDSCR, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.LoanMinDSCR, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(m => m.LoanMinDSCR, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Loan Balance @@ Maturity/psf</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.LoanBalMaturitypsf)
+                                        @Html.ValidationMessageFor(m => m.LoanBalMaturitypsf, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                                <td rowspan="2">
+                                    Maximum Interest Rate
+                                    <br> &commat; Minimum description
+                                </td>
+                                <td rowspan="2">
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.MaxInterestRate)
+                                        @Html.ValidationMessageFor(m => m.MaxInterestRate, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Loan @@ Maximum LTV/psf</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.LoanMaxLTV, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(m => m.LoanMaxLTV, "", new { @class = "text-danger" })
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.LoanMaxLTV, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(m => m.LoanMaxLTV, "", new { @class = "text-danger" })
+                                        </div>                                    </div>
+                                </td>
+                                <td>LTV @@ Maturity</td>
+                                <td rowspan="2">
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.LTVMaturity)
+                                        @Html.ValidationMessageFor(m => m.LTVMaturity, "", new { @class = "text-danger" })
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div><!-- panel-body -->
+</div>
+ 
+
+    @Html.HiddenFor(m=>m.Id)
+}
+
+
+
+
+
+<link href="~/Content/css/jquery-ui-1.10.3.css" rel="stylesheet"/>
+<script src="~/Scripts/js/jquery-ui-1.10.3.min.js"></script>
+<script>
+    jQuery(document).ready(function () {
+        jQuery('#ProposedClosingDate').datepicker();
+
+        if ($("#IsBlockChainSaved").prop('checked') == true) {
+            $("input[type=text]").prop('disabled', true);
+            $("#IsBlockChainSaved").attr("disabled", "disabled");            
+            $(':input[type="submit"]').prop('disabled', true);
+
+        }        
+
+    });
+</script>

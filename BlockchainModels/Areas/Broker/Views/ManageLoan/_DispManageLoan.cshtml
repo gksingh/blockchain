@@ -1,0 +1,62 @@
+﻿@using Kendo.Mvc.UI;
+
+@(Html.Kendo().Grid<BlockchainModels.Models.BorrowerInfoModel>()
+                        .Name("gvBorrowerList")
+                        .Columns(columns =>
+                        {
+                        columns.Bound(c => c.Id).Width(40).Title("Id");
+                        columns.Bound(c => c.CreatedAt).Width(110).Format("{0: MM/dd/yyyy}").Title("Application Date");
+                        columns.Bound(c => c.BorrowerName).Width(120).Title("Borrower Name");
+                        columns.Bound(c => c.PropertyName).Width(120).Title("Property Name");
+                        columns.Bound(c => c.PropertyType).Width(100).Title("Property Type");
+                        columns.Bound(c => c.LoanAmountRequested).Width(160).Title("Loan Amount Requested").Format("{0:n0}");
+                        columns.Bound(c => c.IsBlockChainSaved).Width(100).Title("Status").Visible(false);
+                        //columns.Bound(c => c.Status).Width(120).Title("Status");
+                         columns.Template(@<text>@Html.ActionLink("Edit", "NewLoanApplications", "NewLoanApplication", new { id = @item.Id })</text>)
+                        .ClientTemplate(Html.ActionLink("Edit", "NewLoanApplications", "NewLoanApplication", new { Id = "#= Id #", area = "Broker" }, new { @class = "hideEdit" }).ToString()).Width(100).Title("Edit");
+
+columns.Command(command => { command.Destroy().Text("Withdraw Application"); }).Title("Withdraw Application").Width(200);
+
+columns.Template(@<text>@Html.ActionLink("View Offers", "ManageLoansOffers", "ManageLoansOffer", new { id = @item.Id })</text>)
+        .ClientTemplate(Html.ActionLink("View Offers", "ManageLoansOffers", "ManageLoansOffer", new { Id = "#= Id #", area = "Broker" }, null).ToString()).Width(130).Title("View Offers");
+
+
+                                columns.Template(@<text>@Html.ActionLink("Log", "LogMsgs", "LogMsg", new { id = @item.Id })</text>)
+.ClientTemplate(Html.ActionLink("Log", "LogMsgs", "LogMsg", new { Id = "#= Id #", area = "Logs" }, null).ToString()).Width(100).Title("Log");
+
+
+
+                                    })
+                                                                            .HtmlAttributes(new { style = "height: 450px;" })
+                                                                            .Scrollable()
+                                                                            .Sortable()
+                                                                            .Resizable(resizable => resizable.Columns(true))
+                                                                            .Reorderable(reorderable => reorderable.Columns(true))
+                                                                            .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+                                                                            .Events(x => x.DataBound("onDataBound"))
+                                                                            .DataSource(dataSource => dataSource.Ajax()
+                                                                            .Destroy("Borrower_Destroy", "ManageLoan")
+                                                                                                                .Model(model => model.Id(p => p.Id))
+                                                                                                                .Read(read => read.Action("getBorrowerList", "ManageLoan")).PageSize(12)
+                                                                        ))
+
+
+
+
+
+<script type="text/javascript">
+    function onDataBound(e) {
+        var grid = e.sender;
+        var data = grid.dataSource.view();
+
+        for (var i = 0; i < data.length; i++) {
+            var currentUid = data[i].uid;  
+            if (data[i].IsBlockChainSaved === true) {
+                var currentRow = grid.table.find("tr[data-uid='" + currentUid + "']"); 
+                var createUserButton = $(currentRow).find(".hideEdit");
+                createUserButton.hide(); 
+            }
+        }
+    }
+
+</script>

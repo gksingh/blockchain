@@ -1,0 +1,101 @@
+﻿@using BlockchainModels.Models
+@using Kendo.Mvc.UI;
+@model UserInfo
+@{
+    ViewBag.Title = "UserList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    h6 {
+        color: red;
+        font-size: 10px;
+        margin: 0;
+    }
+</style>
+@using (Html.BeginForm("UserList", "UserInformation", FormMethod.Post))
+{
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="pageicon pull-left">
+                <i class="fa fa-home"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li><a href="#"><i class="glyphicon glyphicon-home"></i></a></li>
+                    <li>User List</li>
+                </ul>
+                <h4>User List</h4>
+
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+                        @*Publish In Blockchain
+                            @Html.CheckBox("chkPublish")
+                            <input type="submit" value="Update" class="btn btn-primary">*@
+                    </div>
+                </div>
+
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                        </div>
+                        <h3 class="panel-title">User List</h3>
+                        <h3 class="panel-title" style="float:right"><a href="/ManageUser/UserInformation/UserInformations/">Add New User</a></h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+
+                        @(Html.Kendo().Grid<BlockchainModels.Models.UserInfo>()
+.Name("gvUserList")
+.Columns(columns =>
+{
+    columns.Bound(c => c.Id).Visible(false);
+    columns.Bound(c => c.UserName).Width(200);
+    columns.Bound(c => c.EmailId).Width(300);
+    columns.Bound(c => c.OfficePhone).Width(150);
+    columns.Bound(c => c.Mobile).Width(150);
+    columns.Template(@<text>
+                        @Html.ActionLink("Edit", "UserInformations", "UserInformation", new { id = @item.Id })
+                    </text>)
+.ClientTemplate("<a href='/ManageUser/UserInformation/UserInformations/#= Id#'>Edit</a>")
+.Title("Edit");
+columns.Template(@<text>
+                        @Html.ActionLink("Delete", "UserInformationsDelete", "UserInformation", new { id = @item.Id })
+                    </text>)
+.ClientTemplate("<a href='/ManageUser/UserInformation/UserInformationsDelete/#= Id#' onclick='deleteConfirmation(event)'>Delete</a>")
+.Title("Delete");
+})
+.HtmlAttributes(new { style = "height: 385px;" })
+.Scrollable()
+.Sortable()
+.Resizable(resizable => resizable.Columns(true))
+.Reorderable(reorderable => reorderable.Columns(true))
+.Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+.DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("getUserList", "UserInformation")).PageSize(10)
+)
+                        )
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    function deleteConfirmation(event) {
+        var r = confirm("Do you want to delete user!");
+        if (r == true) {
+           //do nothing
+        } else {
+            event.preventDefault();
+        }
+
+     
+       
+    }
+</script>
+

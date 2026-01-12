@@ -1,0 +1,114 @@
+﻿@using BlockchainModels.Models
+@model BorrowerInfo
+@{
+    ViewBag.Title = "BorrowerInformations";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("Save", "BorrowerInformation", FormMethod.Post, new { enctype = "multipart/form-data" })){ 
+<div class="mainpanel">
+    <div class="pageheader">
+            <div class="pageicon pull-left">
+                <i class="fa fa-building-o"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>Borrower Information</h4>
+
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+                        <table>
+                            <tr>
+                                <td>
+                                    @Html.CheckBoxFor(model => model.IsBlockChainSaved, new { @class = "form-control" }) Save in Block chain
+                                    @*<input type="checkbox" />*@
+                                    <input type="submit" value="Update" class="btn btn-primary" />
+
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                            <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                        </div><!-- panel-btns -->
+                        <h3 class="panel-title">Borrower Information</h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">@Html.DisplayNameFor(model => model.FileNo)</label>
+                            <div class="col-sm-3" >
+                                @Html.TextBoxFor(model => model.FileNo, new { @class = "form-control" ,@readonly="readonly" })
+                            </div>
+                            <div class="col-sm-3" style="color:red">
+                                @TempData["Message"]
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">Borrower's Name</label>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(model=>model.BorrowerName,new { @class="form-control"})
+                            </div>
+                            <label class="col-sm-3 control-label">Borrower's TIN/Social Security Number</label>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(model => model.TinSecurityNo, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">Borrower Type</label>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(model => model.BorrowerType, new { @class = "form-control" })
+                            </div>
+                            <label class="col-sm-3 control-label">Borrower's Address</label>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(model => model.BorrowersAddress, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">File</label>
+                            <div class="col-sm-3">
+                                <input type="file" class="k-textbox" id="fileUpload" name="fileUpload" style="width:200px; height:30px" />
+                                @*@Html.TextBox("fileUpload", "", new { type = "file" })*@
+                            </div>
+                            <label class="col-sm-3 control-label"></label>
+                            @*<div class="col-sm-3">
+                                <input type="submit" class="btn btn-primary btnSave" value="Save" />
+                                <input type="button" class="btn btn-primary btnCancel" value="Cancel" />
+                              
+                            </div>*@
+                        </div>
+                    </div><!-- panel-body -->
+                </div>
+            </div><!-- media -->
+        </div><!-- pageheader -->
+
+
+
+    </div><!-- mainpanel -->
+    @Html.HiddenFor(model=>model.Id)
+    
+}
+
+
+<script>
+
+    $(document).ready(function () {
+        if ($("#IsBlockChainSaved").prop('checked') == true) {
+            $("#BorrowerName").attr("disabled", "disabled");
+            $("#TinSecurityNo").attr("disabled", "disabled");
+            $("#BorrowerType").attr("disabled", "disabled");
+            $("#BorrowersAddress").attr("disabled", "disabled");
+            $("#IsBlockChainSaved").attr("disabled", "disabled");
+            $("#fileUpload").attr("disabled", "disabled"); 
+            $(':input[type="submit"]').prop('disabled', true);
+            
+        }        
+    });
+
+</script>

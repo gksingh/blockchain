@@ -1,0 +1,103 @@
+﻿@using BlockchainModels.Models
+@model SupportedDocument
+@{
+    ViewBag.Title = "SupportedDocuments";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("SupportedDocuments", "SupportedDocument", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+
+<div class="mainpanel">
+    <div class="pageheader">
+    
+            <div class="pageicon pull-left">
+                <i class="fa fa-building-o"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>SupportedDocuments</h4>
+
+            </div><br>
+        </div>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+                        @*@Html.CheckBoxFor(model => model.IsBlockChainSaved, new { @class = "form-control" }) Save in Block chain
+                        @Html.TextBoxFor(model => model.IsBlockChainSaved)*@
+                        @if (ViewBag.IsBolockChainSaved != null)
+                        {
+                            @Html.CheckBox("IsBlockChainSaved", (bool)ViewBag.IsBolockChainSaved);
+                        }
+                        else
+                        {
+                            @Html.CheckBox("IsBlockChainSaved", false);
+                        }
+                        <input type="submit" value="Update" class="btn btn-primary" />
+                    </div>
+                </div>
+
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                            <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                        </div><!-- panel-btns -->
+                        <h3 class="panel-title">Supported Documents</h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+                        <div class="table-responsive">
+                            @Html.Partial("_GridSuppportedDocuments")
+                        </div>
+                    </div>
+                </div>
+             
+
+                <div class="panel panel-success-alt">
+
+                    @Html.Partial("_DocumentGrid")
+                </div>
+
+
+           </div>
+        </div>
+   
+}
+
+
+
+
+
+
+
+    @*  HTML Upload
+
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">Supported Documents</h3>
+            </div>
+
+            <div class="panel-body" style="display: block;">
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Document's Name</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(m=>m.DocumentName , null ,new { @class="form-control"})
+                    </div>
+                    <label class="col-sm-2 control-label">Comments</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(m=>m.Comments, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        @(Html.Kendo().Upload().Name("files").Async(a => a.Save("Async_Save", "SupportedDocument").Remove("Async_Remove", "SupportedDocument").AutoUpload(true)))
+                    </div>
+                </div>
+            </div>
+        </div>*@

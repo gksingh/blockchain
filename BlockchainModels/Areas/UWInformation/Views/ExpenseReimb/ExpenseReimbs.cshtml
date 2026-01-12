@@ -1,0 +1,192 @@
+﻿@{
+    ViewBag.Title = "ExpenseReimbs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div id="mainpanel" class="mainpanel">
+    <div class="pageheader">
+        <div class="media">
+            <div class="pageicon pull-left">
+                <i class="fa fa-building-o"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>
+                    ExpenseReimbursementCalculation
+                </h4>
+
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="contentpanel">
+        <div class="media-options">
+
+            <div class="pull-right">
+                @Html.CheckBox("chkPublish", false)  Save in Block chain
+                <button id="btnSave" onclick="return saveExpReiCalc();" class="btn btn-primary">Update</button>
+            </div>
+        </div>
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">
+                    Expense Reimbursement Calculation
+                </h3>
+            </div>
+            @*<div class="panel-body" style="display: block;">
+            <div class="form-group">
+                <label class="col-sm-2 control-label">File No</label>
+                <div class="col-sm-2">
+                    @Html.TextBox("txtFileNo", null, new { @class = "form-control" })
+                </div>
+            </div>
+
+        </div>*@
+            @Html.Partial("_ExpenseReimbursementCalculation")
+        </div>
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">
+                    Percentage Rent Calculation
+
+                </h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                @Html.Partial("_PercentageRentCalculation")
+            </div>
+        </div>
+
+    </div><!-- media -->
+</div><!-- pageheader -->
+
+<script>
+    function additionalInfo() {
+        var id = "0";
+        var url = window.location.href;
+        var id = url.split('/').pop();
+        return {
+            fileNo: id
+        }
+    }
+    function deleteConfirmation(event) {
+        var r = confirm("Do you want to delete expense reimbursement calculation!");
+        if (r == true) {
+            //do nothing
+        } else {
+            event.preventDefault();
+        }
+    }
+    function deletePerConfirmation(event) {
+        var r = confirm("Do you want to delete percentage rent calculation!");
+        if (r == true) {
+            //do nothing
+        } else {
+            event.preventDefault();
+        }
+    }
+    function GetURLParameter() {
+        var sPageURL = window.location.href;
+        var indexOfLastSlash = sPageURL.lastIndexOf("/");
+
+        if (indexOfLastSlash > 0 && sPageURL.length - 1 != indexOfLastSlash)
+            return sPageURL.substring(indexOfLastSlash + 1);
+        else
+            return 0;
+    }
+
+    function saveExpReiCalc() {
+        debugger;
+        var grid = $("#expgrid").data("kendoGrid"),
+            parameterMap = grid.dataSource.transport.parameterMap;
+        var isPublish = $('#chkPublish').is(":checked");
+        //var fileNo = $('#txtFileNo').val();
+        var url = window.location.href;
+        var fileNo = url.split('/').pop();
+        //get the new and the updated records
+        var currentData = grid.dataSource.data();
+        var updatedRecords = [];
+        var newRecords = [];
+
+        for (var i = 0; i < currentData.length; i++) {
+            if (currentData[i].isNew()) {
+                //this record is new
+                newRecords.push(currentData[i].toJSON());
+            } else if (currentData[i].dirty) {
+                updatedRecords.push(currentData[i].toJSON());
+            }
+        }
+        //this records are deleted
+        //var deletedRecords = [];
+        //for (var i = 0; i < grid.dataSource._destroyed.length; i++) {
+        //    deletedRecords.push(grid.dataSource._destroyed[i].toJSON());
+        //}
+        var data = {};
+        $.extend(data, parameterMap({ updated: updatedRecords }), parameterMap({ new: newRecords }), parameterMap({ fileNo: fileNo }), parameterMap({ isPublish: isPublish }));
+        $.ajax({
+            url: '@Url.Action("UpdateCreateDelete", "ExpenseReimb")',
+            data: data,
+            type: "POST",
+            error: function () {
+                //Handle the server errors using the approach from the previous example
+            },
+            success: function () {
+                grid.dataSource._destroyed = [];
+                grid.dataSource.read();
+            }
+        })
+        savePerRentCalc();
+    }
+
+    function savePerRentCalc() {
+        debugger;
+        var grid = $("#pergrid").data("kendoGrid"),
+            parameterMap = grid.dataSource.transport.parameterMap;
+        var isPublish = $('#chkPublish').is(":checked");
+        //var fileNo = $('#txtFileNo').val();
+        var url = window.location.href;
+        var fileNo = url.split('/').pop();
+        //get the new and the updated records
+        var currentData = grid.dataSource.data();
+        var updatedRecords = [];
+        var newRecords = [];
+
+        for (var i = 0; i < currentData.length; i++) {
+            if (currentData[i].isNew()) {
+                //this record is new
+                newRecords.push(currentData[i].toJSON());
+            } else if (currentData[i].dirty) {
+                updatedRecords.push(currentData[i].toJSON());
+            }
+        }
+        //this records are deleted
+        //var deletedRecords = [];
+        //for (var i = 0; i < grid.dataSource._destroyed.length; i++) {
+        //    deletedRecords.push(grid.dataSource._destroyed[i].toJSON());
+        //}
+        var data = {};
+        $.extend(data, parameterMap({ updated: updatedRecords }), parameterMap({ new: newRecords }), parameterMap({ fileNo: fileNo }), parameterMap({ isPublish: isPublish }));
+        $.ajax({
+            url: '@Url.Action("UpdateCreateDeletePerRentCalc", "ExpenseReimb")',
+            data: data,
+            type: "POST",
+            error: function () {
+                //Handle the server errors using the approach from the previous example
+            },
+            success: function () {
+                //alert("update on server is completed");
+                grid.dataSource._destroyed = [];
+                grid.dataSource.read();
+            }
+        })
+    }
+
+</script>

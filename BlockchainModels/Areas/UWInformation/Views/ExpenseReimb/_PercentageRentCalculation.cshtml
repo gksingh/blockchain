@@ -1,0 +1,86 @@
+﻿@using Kendo.Mvc.UI;
+
+@(Html.Kendo().Grid<BlockchainModels.Models.PercentageRentCalculation>()
+            .Name("pergrid")
+            .Columns(columns =>
+            {
+            columns.Bound(c => c.Id).Visible(false);
+            columns.Bound(c => c.Tenant);
+            columns.Bound(c => c.PerRentApplicable).Title("% Rent Applicable");
+            columns.Bound(c => c.ActualSale);
+            columns.Bound(c => c.BreakEven);
+            columns.Bound(c => c.PerRent).Title("% Rent");
+            columns.Bound(c => c.ActualPerRent).Title("Actual % Rent");
+            // columns.Command(command => { command.Destroy(); }).Width(105);
+            columns.Template(@<text>@Html.ActionLink("Delete", "PercentageRentDelete", "ExpenseReimb", new { id = @item.Id, area = "UWInformation" })</text>)
+                .ClientTemplate(Html.ActionLink("Delete", "PercentageRentDelete", "ExpenseReimb", new { Id = "#= Id #" }, new { onclick = "deletePerConfirmation(event)" }).ToString()).Width(105).Title("Delete");
+            })
+            .ToolBar(toolbar => { toolbar.Create(); })
+            .Events(x => x.DataBound("expgrid_onDataBound1"))
+            .Editable(editable => editable.Mode(GridEditMode.InCell).CreateAt(GridInsertRowPosition.Top))
+            .Sortable()
+            .Scrollable()
+            .HtmlAttributes(new { style = "height:400px;" })
+            .DataSource(dataSource => dataSource.Ajax().PageSize(20).Events(events => events.Error("error_handler1")).Model(model => model.Id(p => p.Id))
+                .Read(read => read.Action("EditingPopup_ReadPer", "ExpenseReimb").Data("additionalInfo"))
+            //.Destroy(destroy => destroy.Action("Editing_Destroy", "ExpenseReimb"))
+            )
+)
+ 
+<script type="text/javascript">
+    function error_handler1(e) {
+        if (e.errors) {
+            var message = "Errors:\n";
+            $.each(e.errors, function (key, value) {
+                if ('errors' in value) {
+                    $.each(value.errors, function () {
+                        message += this + "\n";
+                    });
+                }
+            });
+            alert(message);
+        }
+    }
+    function expgrid_onDataBound1(arg) {
+        $(".k-grid-delete").click(function () {
+            return false;
+        });
+    }
+    
+    function additionalParameter1() {
+        var Parm = GetURLParameter();
+        if (Parm != 'ExpenseReimbs?Length=12') {
+            $.ajax({
+                url: '@Url.Action("getIsPublish", "ExpenseReimb")',
+                data: { "FileNo": Parm },
+                type: 'POST',
+                async: false,
+                success: function (result) {
+                    if (result == "false") {
+                        $('#chkPublish').prop('checked', false);
+                        $("#chkPublish").removeAttr("disabled");
+                        $("#txtFileNo").removeAttr("disabled");
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                    else {
+                        $('#chkPublish').prop('checked', true);
+                        $("#chkPublish").attr("disabled", true);
+                        $("#txtFileNo").attr("disabled", true);
+                        $("#btnSave").attr("disabled", true);
+                        $(".k-grid-add").click(function () {
+                            return false;
+                        });
+                    }
+                },
+                error:function(ex){
+                    alert('Request status.' + ex.status);
+                }
+            })
+            $('#txtFileNo').val(Parm);
+        }
+        return {
+            FileNo: Parm
+        };
+    }
+</script>
+

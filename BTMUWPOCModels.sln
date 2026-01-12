@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.26730.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockchainModels", "BlockchainModels\BlockchainModels.csproj", "{431F03C8-FDD7-452D-8478-0101AF6E3C04}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockchainModels.BusinessLayer", "BlockchainModels.BusinessLayer\BlockchainModels.BusinessLayer.csproj", "{35B591D6-3999-479D-B042-553C05882319}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockchainModels.Common", "BlockchainModels.Common\BlockchainModels.Common.csproj", "{FD5E7F97-B621-451F-A89B-9E84F273BA2D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockchainModels.Models", "BlockchainModels.Models\BlockchainModels.Models.csproj", "{8B35BF6C-02F9-4CAD-8A70-7A508D945FE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockchainModels.Interface", "BlockchainModels.Interface\BlockchainModels.Interface.csproj", "{3DE3696E-CF47-46DB-B2B0-668540D8946D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockchainModels.Repository", "BlockchainModels.Repository\BlockchainModels.Repository.csproj", "{77A1E6AA-B3E0-484B-8FAE-81980476273D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlockchainModels.MultiChain", "BlockchainModels.MultiChain\BlockchainModels.MultiChain.csproj", "{945A4140-FCF6-4C2C-8903-B7430250B126}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{431F03C8-FDD7-452D-8478-0101AF6E3C04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{431F03C8-FDD7-452D-8478-0101AF6E3C04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{431F03C8-FDD7-452D-8478-0101AF6E3C04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{431F03C8-FDD7-452D-8478-0101AF6E3C04}.Release|Any CPU.Build.0 = Release|Any CPU
+		{35B591D6-3999-479D-B042-553C05882319}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{35B591D6-3999-479D-B042-553C05882319}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{35B591D6-3999-479D-B042-553C05882319}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{35B591D6-3999-479D-B042-553C05882319}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD5E7F97-B621-451F-A89B-9E84F273BA2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD5E7F97-B621-451F-A89B-9E84F273BA2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD5E7F97-B621-451F-A89B-9E84F273BA2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD5E7F97-B621-451F-A89B-9E84F273BA2D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B35BF6C-02F9-4CAD-8A70-7A508D945FE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B35BF6C-02F9-4CAD-8A70-7A508D945FE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B35BF6C-02F9-4CAD-8A70-7A508D945FE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B35BF6C-02F9-4CAD-8A70-7A508D945FE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DE3696E-CF47-46DB-B2B0-668540D8946D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DE3696E-CF47-46DB-B2B0-668540D8946D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DE3696E-CF47-46DB-B2B0-668540D8946D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DE3696E-CF47-46DB-B2B0-668540D8946D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77A1E6AA-B3E0-484B-8FAE-81980476273D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77A1E6AA-B3E0-484B-8FAE-81980476273D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77A1E6AA-B3E0-484B-8FAE-81980476273D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77A1E6AA-B3E0-484B-8FAE-81980476273D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{945A4140-FCF6-4C2C-8903-B7430250B126}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{945A4140-FCF6-4C2C-8903-B7430250B126}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{945A4140-FCF6-4C2C-8903-B7430250B126}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{945A4140-FCF6-4C2C-8903-B7430250B126}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B01C2B3D-6BDB-41FF-994D-AC01F246F9AC}
+	EndGlobalSection
+EndGlobal

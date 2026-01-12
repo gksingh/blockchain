@@ -1,0 +1,56 @@
+﻿@using Kendo.Mvc.UI;
+
+@(Html.Kendo().Grid<BlockchainModels.Models.PropertyInformation>()
+            .Name("gvProperty")
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.Id).Visible(false);
+                columns.Bound(c => c.FileNo).Width(100);
+                columns.Bound(c => c.PropertyName).Width(140);
+                columns.Bound(c => c.YearBuilt).Width(80);
+                columns.Bound(c => c.StreetAddress).Width(150);
+                columns.Bound(c => c.TransactionHash).Width(350);
+                columns.Template(@<text>
+                    @Html.ActionLink("BlockInfo", "BlockInfo", "Log", new { id = @item.Id })
+                </text>)
+            .ClientTemplate("<a href='/Logs/Log/BlockInfo/p#= Id#'>BlockInfo</a>")
+            .Title("BlockInfo");
+                        columns.Template(@<text>
+                            @Html.ActionLink("BlockChain", "Logs", "Log", new { id = @item.Id })
+                        </text>)
+.ClientTemplate("<a href='/Logs/Log/Logs/p#= Id#'>BlockChain</a>")
+.Title("BlockChain");
+                            })
+                                    .HtmlAttributes(new { style = "height: 385px;" })
+                                    .Scrollable()
+                                    .Sortable()
+                                    .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+                                    .DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("getProperty", "SearchByProperty").Data("filterdata")).PageSize(10)
+                                    )
+)
+
+<script>
+    function filterdata() {
+        return {
+            propertyName: $("#txtPropertyName").val(),
+            address: $("#txtAddress").val(),
+            country: $("#ddlCountry").val(),
+            state: $("#ddlState").val(),
+            city: $("#ddlCity").val(),
+            yearBuiltFrom: $("#txtFromYearBuilt").val(),
+            yearBuiltTo: $("#txtToYearBuilt").val(),
+            propertyType: $("#ddlPropertyType").val(),
+            sizeFrom: $("#txtSizeFrom").val(),
+            sizeTo: $("#txtSizeTo").val(),
+            addedInInvFrom: $("#txtAddedInInvFrom").val(),
+            addedInInvTo: $("#txtAddedInInvTo").val()
+        };
+    }
+    $(document).ready(function () {
+        $('#btnSearch').on('click', function () {
+            debugger;
+            $('#gvProperty').data('kendoGrid').dataSource.read();
+        });
+    });
+
+</script>

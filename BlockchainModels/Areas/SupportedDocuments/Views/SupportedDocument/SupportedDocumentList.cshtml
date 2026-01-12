@@ -1,0 +1,111 @@
+﻿@using BlockchainModels.Models
+@using Kendo.Mvc.UI;
+@model SupportedDocument
+@{
+    ViewBag.Title = "Supported Documents List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    h6 {
+        color: red;
+        font-size: 10px;
+        margin: 0;
+    }
+</style>
+@using (Html.BeginForm("SupportedDocumentsList", "SupportedDocument", FormMethod.Post))
+{
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="pageicon pull-left">
+                <i class="fa fa-home"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li><a href="#"><i class="glyphicon glyphicon-home"></i></a></li>
+                    <li>Supported Documents List</li>
+                </ul>
+                <h4>Supported Document List</h4>
+
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+                        @*Publish In Blockchain
+                            @Html.CheckBox("chkPublish")
+                            <input type="submit" value="Update" class="btn btn-primary">*@
+                    </div>
+                </div>
+
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                        </div>
+                        <h3 class="panel-title">Supported Documents List</h3>
+                        <h3 class="panel-title" style="float:right"><a href="/SupportedDocuments/SupportedDocument/SupportedDocuments/0">Add New Supported Document</a></h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+
+                        @(Html.Kendo().Grid<BlockchainModels.Models.SupportedDocument>()
+.Name("gvSupportedDocumentList")
+.Columns(columns =>
+{
+columns.Bound(c => c.Id).Visible(false);
+columns.Bound(c => c.FileNo).Width(80);
+//columns.Bound(c => c.DocumentName).Width(150);
+//columns.Bound(c => c.Comments).Width(150);
+columns.Bound(c => c.TransactionHash).Width(500);
+//columns.Bound(c => c.CreatedAtString).Width(100).Title("Created Date");
+//columns.Bound(c => c.CreatedBy).Width(100);
+
+@*columns.Template(@<text>
+                        @Html.ActionLink("Edit", "SupportedDocuments", "SupportedDocument", new { id = @item.Id })
+                    </text>)
+.ClientTemplate("<a href='/SupportedDocument/SupportedDocument/SupportedDocuments/#= Id#'>Edit</a>")
+.Title("Edit");*@
+
+columns.Template(@<text>
+                        @Html.ActionLink("Add New", "SupportedDocumentsShowNew", "SupportedDocument", new { id = @item.Id })
+                    </text>)
+.ClientTemplate("<a href='/SupportedDocuments/SupportedDocument/SupportedDocumentsShowNew/#= FileNo#'>Add/View</a>")
+.Title("Add/View");
+
+columns.Template(@<text>
+                        @Html.ActionLink("Delete", "SupportedDocumentsDelete", "SupportedDocument", new { id = @item.Id })
+                    </text>)
+.ClientTemplate("<a href='/SupportedDocuments/SupportedDocument/SupportedDocumentsBulkDelete/#= Id#' onclick='deleteConfirmation(event)'>Delete</a>")
+.Title("Delete");
+})
+.HtmlAttributes(new { style = "height: 385px;" })
+.Scrollable()
+.Sortable()
+.Resizable(resizable => resizable.Columns(true))
+.Reorderable(reorderable => reorderable.Columns(true))
+.Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+.DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("getSupportedDocumentList", "SupportedDocument")).PageSize(10)
+)
+                        )
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    function deleteConfirmation(event) {
+        var r = confirm("Do you want to delete Supported Document!");
+        if (r == true) {
+           //do nothing
+        } else {
+            event.preventDefault();
+        }
+
+     
+       
+    }
+</script>
+

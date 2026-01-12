@@ -1,0 +1,413 @@
+﻿
+@{
+    ViewBag.Title = "ManageLoanApplicationDeatiledOffers";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="mainpanel">
+    <div class="pageheader">
+        <div class="media">
+            <div class="pageicon pull-left">
+                <i class="fa fa-edit"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>
+                    Manage Loan Applications - Deatiled Offer
+                </h4>
+
+            </div><br>
+        </div>
+    </div>
+    <div class="contentpanel">
+
+        <div class="media-options">
+            <div class="form-group">
+                <div class="col-md-6">
+                    J P Morgan Chase Bank
+                </div>
+                <div class="col-md-6">
+
+                    <div class="pull-right">
+                        <a href="#" class="btn btn-primary">
+                            Accept Offer
+                        </a>
+                        <a href="#" class="btn btn-danger">
+                            Reject Offer
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="media-options">
+            <div class="form-group">
+                <div class="col-md-4">
+                    Loan Amount Offered
+                </div>
+                <div class="col-md-4">
+                    $  43,000,000
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                </div>
+                <h3 class="panel-title">
+                    Property Summary
+
+                </h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Property Name</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtPropertyname", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Net Rentable Area</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtNetRentableArea", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Purchase Date</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("PurchaseDate", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Property Type</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("PropertyType", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Land Area (acres)</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtLandArea", null, new { @class = "form-control" })
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Purchase Price</label>
+                        <div class="col-sm-2">
+                            @Html.TextBox("txtPurchasePrice", null, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Property Sub Type</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtPropertySubType", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Number of Buildings</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtNumberofbuildings", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Land Purchase Date</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("LandPurchaseDate", null, new { @class = "form-control" })
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Tenancy Type</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("TenancyType", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Number of Stories</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtNumberofStories", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Land Purchase Price</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtLandPurchasePrice", null, new { @class = "form-control" })
+                    </div>
+
+
+                </div>
+                <div class="form-group">
+
+                    <label class="col-sm-2 control-label">Street Address</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtStreetAddress", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Number of Elevators</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtNumberofElevators", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Property Developement Date</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("PropertyDevelopementDate", null, new { @class = "form-control" })
+                    </div>
+
+
+
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">City</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("City", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Actual Total Parking Spaces</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtActualTotalParkingSpaces", null, new { @class = "form-control" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Property Development Cost</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtPropertyDevelopmentCost", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">County</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("County", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Property management</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtPropertyManagement", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Construction Renovation Costs</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtConstructionRenovationCosts", null, new { @class = "form-control" })
+                    </div>
+
+
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">State</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("State", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Current Cash Equity</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtCurrentCashEquity", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Rail Served?</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("Rail Served?", null, new { @class = "form-control" })
+                    </div>
+
+
+
+                </div>
+                <div class="form-group">
+
+
+                    <label class="col-sm-2 control-label">Zip Code</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("State", null, new { @class = "form-control" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Construction Type</label>
+                    <div class="col-sm-2">
+
+                        @Html.TextBox("Construction Type", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">No. Of Loading Dock High</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtNoofloadingdockhigh", null, new { @class = "form-control" })
+                    </div>
+
+
+
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Year Built</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Ownership Interest</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">No. Of Loading Dock Grade Level</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtNoofloadingdockgreadlevel", null, new { @class = "form-control" })
+                    </div>
+
+
+
+
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Year Last Renovated</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtLastYearRenovated", null, new { @class = "form-control" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Purchased/Developed</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("Purchased/Developed", null, new { @class = "form-control" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Clear Height(in Feet)</label>
+                    <div class="col-sm-2">
+                        @Html.TextBox("txtClearHeight", null, new { @class = "form-control" })
+                    </div>
+                </div>
+
+            </div><!-- panel-body -->
+        </div>
+
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                </div>
+                <h3 class="panel-title">
+                    Transaction Summary
+
+                </h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Loan Request</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Date Required to Fund</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Loan Request / SF</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Prepayment Penalty Type</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Purpose</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Recourse / Non-recourse</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Purchase Price</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Lockbox Requirement</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Existing Debt</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Split Loan</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Loan Type</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Lien Position</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Index Type</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Number of Properties Securing Loan</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Term (yrs)</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Debt yield</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Amortization (yrs)</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Cross Collateralised</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Index Date</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Maximum LTV</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Base Rate</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Minimum DSCR with Actual Loan Constant</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Quoted Spread</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Minimum DSCR with the Stressed Constant</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Total Interest Rate</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Maximum Stressed LTV</label>
+                    <div class="col-sm-3">
+                        @Html.TextBox("OwnershipInterest", null, new { @class = "form-control" })
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+
+            </div>
+        </div>

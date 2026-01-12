@@ -1,0 +1,220 @@
+﻿@model BlockchainModels.Models.SupportedDocument
+<div id="editForm">
+    <style>
+        .hide {
+        
+        visibility:hidden;
+        }
+
+    </style>
+    <h2>Upload Documents</h2>
+    <div class="panel-body" style="display: block;">
+        <div class="form-group">
+
+            @Html.TextBoxFor(model => model.FileNo, new { @class = "form-control hide" })
+
+            @Html.TextBoxFor(model => model.BorrowerId, new { @class = "form-control hide" })
+
+            <label class="col-sm-1 control-label">Document's Name</label>
+            <div class="col-sm-3">
+                @*<input type="text" class="k-textbox" style="width:150px; height:30px" name="DocumentName" required />
+            <input type="hidden" class="k-textbox" name="DocId" required />*@
+                @*@Html.DisplayNameFor(model => model.DocumentName)*@
+                @Html.TextBoxFor(model => model.DocumentName, new { @class = "form-control" })
+
+            </div>
+            <label class="col-sm-1 control-label" for="Comments">Comments</label>
+            <div class="col-sm-3">
+                @*@Html.TextArea("comments", null, new { @class = "form-control" })*@
+                @*@Html.DisplayNameFor(model => model.Comments)*@
+                @Html.TextBoxFor(model => model.Comments, new { @class = "form-control" })
+                @*<input type="text" class="k-textbox" name="Comments" style="width:150px; height:30px" required />*@
+            </div>
+            <label class="col-sm-1 control-label" for="Documentfile">Document File</label>
+            <div class="col-sm-3">
+                <input type="file" class="k-textbox" id="fileUpload" name="fileUpload" style="width:200px; height:30px" />
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-12">
+                <input type="submit" class="btn btn-primary btnSave" onclick="return Validation();" value="Save" />
+                <input type="button" class="btn btn-primary btnCancel" value="Cancel" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script >
+    function Validation() {
+        if ($('#DocumentName').val() == '') {
+            alert("Please enter document name.");
+            return false;
+        }
+
+        if ($('#fileUpload').val()=='') {
+            alert("Please upload document.");
+            return false;
+        }
+    }
+</script>
+
+<style scoped>
+    #grid {
+        width: 700px;
+        float: left;
+    }
+
+    #editForm {
+        width: 950px;
+        margin: 20px;
+        padding: 20px;
+        float: left;
+        border: 1px solid #c5c5c5;
+        border-radius: 10px;
+        font-size: 80%;
+    }
+
+        #editForm h2 {
+            border-bottom: 1px solid #ccc;
+            font-size: 1.4em;
+            font-weight: normal;
+            padding: 0;
+            margin: 0;
+        }
+
+        /*#editForm ul {
+            list-style-type: none;
+        }
+
+            #editForm ul li {
+                margin: 10px;
+            }
+
+            #editForm ul label {
+                font-weight: bold;
+                display: inline-block;
+                width: 90px;
+                text-align: right;
+            }*/
+
+        #editForm label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        #editForm .buttons {
+            margin-top: 25px;
+        }
+
+        #editForm .k-button {
+            width: 200px;
+        }
+</style>
+
+
+
+
+
+
+
+@*<div id="grid"></div>*@
+
+@*@using Kendo.Mvc.UI;
+    @(Html.Kendo().Grid<BlockchainModels.Models.SupportedDocument>()
+        .Name("GridDocument")
+        .Columns(columns =>
+        {
+        columns.Bound(c => c.Id).Visible(false);
+        columns.Bound(c => c.DocumentName);
+        columns.Bound(c => c.Comments);
+        columns.Bound(c => c.UploadedBy);
+
+        columns.Bound(c => c.DocumentFile).ClientTemplate("<input name='myFile' type='file' height='62' width='62'/>");
+           // "<input name='myFile' type='file' height='62' width='62'/>");
+
+        @*columns.Bound(c => c.DocumentFile).Template(@<Text> #= FileAttach # </Text>);
+        columns.Template(@<Text></Text>).ClientTemplate("UploadDoc").Width(200).Title("File Attatch");
+
+
+           //columns.Bound(c => c.DocumentFile).EditorTemplateName("UploadDoc").Title("Document");
+            columns.Bound(c => c.UploadedDate).EditorTemplateName("Date").Format("{0:MM/dd/yy}").Width(120);
+            columns.Command(command => { command.Edit(); }).Width(100);
+            columns.Command(command => { command.Destroy(); }).Width(105);
+        })
+        .ToolBar(toolbar =>
+        {
+            toolbar.Create();
+            //  toolbar.Save();
+        })
+        .Editable(editable => editable.Mode(GridEditMode.InLine))
+        .Pageable()
+        .Sortable()
+        .Scrollable()
+        .Events(e => e.Edit("onEdit"))
+        .HtmlAttributes(new { style = "height:450px;" })
+        .DataSource(dataSource => dataSource
+            .Ajax()
+            .PageSize(20)
+            .Events(events => events.Error("error_handler"))
+            .Model(model => model.Id(p => p.Id))
+            .Create(create => create.Action("Editing_Create", "SupportedDocument"))
+            .Read(read => read.Action("EditingPopup_Read", "SupportedDocument"))
+            .Update(update => update.Action("Editing_Update", "SupportedDocument"))
+            .Destroy(destroy => destroy.Action("Editing_Destroy", "SupportedDocument"))
+        )
+    )*@
+
+@*<script type="text/javascript">
+
+        function onEdit(args) {
+            $("#file").kendoUpload({
+                success: function (e) {
+                    args.model.set("DocumentFile", e.response.DocumentFile);
+                },
+                files: [{
+                    name: args.model.DocumentFile
+                }],
+                multiple: false,
+                async: {
+                    saveUrl: "/Category/Save",
+                    autoUpload: true
+                }
+            });
+        }
+
+        function error_handler(e) {
+            if (e.errors) {
+                var message = "Errors:\n";
+                $.each(e.errors, function (key, value) {
+                    if ('errors' in value) {
+                        $.each(value.errors, function () {
+                            message += this + "\n";
+                        });
+                    }
+                });
+                alert(message);
+            }
+        }
+
+        function onSelectResumeFile(e) {
+            $.each(e.files, function (index, value) {
+                var allowedExtensions = ".doc|.docx|.pdf";
+                if (allowedExtensions.indexOf(value.extension.toLowerCase()) < 0) {
+                    alert('This file is not allowed. Check file type.');
+                    e.preventDefault();
+                }
+            });
+        }
+        function onUploadSuccessResumeFile(e) {
+            switch (e.response.Type.toString().toLowerCase()) {
+                case "upload": paint
+                    alert('Your resume file has been uploaded successfully.');
+                    break;
+                case "remove":
+                    alert('Your resume file has been removed successfully.');
+                    break;
+            }
+        }
+
+
+    </script>*@

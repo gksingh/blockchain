@@ -1,0 +1,45 @@
+﻿@using Kendo.Mvc.UI;
+@(Html.Kendo().Grid<BlockchainModels.Models.RentRoll>()
+                .Name("gvRentRoll")
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.Id).Visible(false);
+                    columns.Bound(c => c.TenantName).Width(150);
+                    columns.Bound(c => c.Unit).Width(100);
+                    columns.Bound(c => c.MLA).Width(100);
+                    columns.Bound(c => c.TenantStatus).Width(100);
+                    columns.Bound(c => c.TenantStartDate).EditorTemplateName("Date").Format("{0:MM/dd/yy}").Width(120);
+                    columns.Bound(c => c.LeaseMaturity).EditorTemplateName("Date").Format("{0:dd/MM/yyyy}").Width(120);
+                    columns.Bound(c => c.OrigTermYears).Width(120);
+                    columns.Bound(c => c.TermBalYears).Width(120);
+                    columns.Bound(c => c.NetRentableSF).Width(120);
+                    columns.Bound(c => c.GrossAnnualeRent).Width(120);
+                    columns.Bound(c => c.BaseRentpsf).Width(120);
+                    columns.Bound(c => c.PerOfTotalSqFt).Width(120).Title("% Of Total Sq.Ft.");
+                    columns.Bound(c => c.PerOfTotalIncome).Width(120).Title("% Of Total Income"); ;
+                    columns.Bound(c => c.AnnualExpenseRecovery).Width(200);
+                    columns.Bound(c => c.RenewalOptions).Width(120);
+                    columns.Bound(c => c.CreditRating).Width(120);
+
+            columns.Template(@<text>@Html.ActionLink("Delete", "RentRollsDelete", "RentRoll", new { id = @item.Id, area= "UWInformation" })</text>)
+                .ClientTemplate(Html.ActionLink("Delete", "RentRollsDelete", "RentRoll", new { Id = "#= Id #" }, new { onclick = "deleteConfirmation(event)" }).ToString()).Width(105).Title("Delete");
+
+                })
+                                            .ToolBar(toolbar =>
+                                            {
+                                                toolbar.Create();
+                                            })
+                                            .Editable(editable => editable.Mode(GridEditMode.InCell).CreateAt(GridInsertRowPosition.Top))
+                                            .Sortable()
+                                            .Scrollable()
+                                            .Events(x => x.DataBound("error_handler"))
+                                            .HtmlAttributes(new { style = "height:400px;" })
+                                            .DataSource(dataSource => dataSource
+                                                .Ajax()
+                                                .PageSize(20)
+                                                .Events(events => events.Error("error_handler"))
+                                                .Model(model => model.Id(p => p.Id))
+                                                .Read(read => read.Action("getRentRoll", "RentRoll"))) //.Data("additionalParameter")
+)
+)
+

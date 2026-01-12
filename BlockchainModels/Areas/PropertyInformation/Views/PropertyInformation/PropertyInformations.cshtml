@@ -1,0 +1,231 @@
+﻿
+@{
+    ViewBag.Title = "PropertyInformations";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("PropertyInformations", "PropertyInformation", FormMethod.Post, new {Id = @ViewBag.LoanId, enctype = "multipart/form-data" }))
+{
+<div class="mainpanel">
+    <div class="pageheader">
+        <div class="media">
+            <div class="pageicon pull-left">
+                <i class="fa fa-building-o"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>PropertyInformation</h4>
+
+            </div>
+        </div>
+    </div><br>
+    @if (ViewBag.result == "Record Saved Successfully!")
+    {
+        <div class="col-sm-7" style="margin-left:400px; color:green;">@ViewBag.result</div>
+    }
+    else if (ViewBag.result == "Record Saving Fails!")
+    {
+        <div class="col-sm-7" style="margin-left:400px; color:red;">@ViewBag.result</div>
+    }
+    <div class="contentpanel">
+        <div class="media-options">
+            @*<label class="col-sm-2 control-label">File No</label>*@
+            @*<div class="col-sm-2">
+            @Html.TextBox("txtFileNo", null, new { @class = "form-control",@readonly="readonly" })
+            @Html.TextBox("txtFileNo", null, new { @class = "form-control" })
+        </div>*@
+            <a href="~/Content/DownLoad/UWmodel.xlsx" alt="Download Simple File" class="btn btn-success-s btn-white right"><i class="ti-download"></i></a>
+            <div class="media-options">
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">
+                        Underwriting Template
+                    </label>
+                    <div class="col-sm-3">
+                        @*<input type="file" class="form-control" >*@
+                        @Html.TextBox("fileUpload", "", new { type = "file" }) <br /> 
+
+                    </div>
+                    <div class="col-sm-7">
+                        <div class="pull-right">
+
+                            @Html.CheckBox("chkPublish")
+                            Save in Block chain
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+        @Html.Partial("_PartialPropertyinfo")
+    </div>
+</div>
+     
+}
+
+<script>
+    $(document).ready(function () {
+        CallPropertyInformationDetails();
+      
+       
+    });
+
+    function CallPropertyInformationDetails() {
+        debugger;
+        var url = window.location.href;
+        if (url != undefined) {
+            var id = url.substring(url.lastIndexOf('/') + 1);
+            if (isNaN(id) == false) {
+                $.ajax({
+                    url: '@Url.Action("GetPropertyInformationDetails", "PropertyInformation")',
+                    data: JSON.stringify({ 'id': id }),
+                    type: 'POST',
+                    async: true,
+                    dataType: 'json',
+                    contentType: 'application/json',
+                    success: function (result) {
+                       
+                        //$('#txtFileNo').val(result.FileNo);
+
+                        var path=window.location.href;
+                        var n = path.indexOf("PropertyInformationsAddNew");
+                        if (n > -1) {
+                            //do nothing
+                        }
+                        else {
+                            if (result.IsBlockChainSaved == true) {
+                                $('#chkPublish').prop('checked', true);
+
+                                //Disable*************************************
+                                $("#chkPublish").attr("disabled", "disabled");
+                                $(':input[type="submit"]').prop('disabled', true);
+
+                                $("input[type=text]").prop('disabled', true);
+                                $("#ddlPropertyType").data("kendoDropDownList").enable(false);
+                                $("#ddlTenancyType").data("kendoDropDownList").enable(false);
+                                $("#ddlConstructionType").data("kendoDropDownList").enable(false);
+                                $("#ddlOwnershipInterest").data("kendoDropDownList").enable(false);
+                                $("#ddlRailServed").data("kendoDropDownList").enable(false);
+                                $("#ddlOwnershipInterest").data("kendoDropDownList").enable(false);
+                                $("#ddlPurchasedDeveloped").data("kendoDropDownList").enable(false);
+                                $("input").attr('disabled', 'disabled');
+                                $("textarea").attr('disabled', 'disabled');
+                                $(".k-select").css("display", "none");
+                                //*********************************************
+
+                            }
+                            else {
+                                $('#chkPublish').prop('checked', false);
+                            }
+
+                            $('#txtPropertyname').val(result.PropertyName);
+                            var ddlPropertyType = $("#ddlPropertyType").data("kendoDropDownList");
+                            if (ddlPropertyType != undefined) {
+                                ddlPropertyType.value($.trim(result.PropertyTypeId));
+                            }
+                            $('#txtPropertySubType').val(result.PropertySubType);
+                            var ddlTenancyType = $("#ddlTenancyType").data("kendoDropDownList");
+                            if (ddlTenancyType != undefined) {
+                                ddlTenancyType.value($.trim(result.TenancyType));
+                            }
+                            $('#txtStreetAddress').val(result.StreetAddress);
+                            $('#txtCounty').val(result.CountryId);
+                            $('#txtState').val(result.StateId);
+                            $('#txtCity').val(result.CityId);
+
+                            $('#txtZipCode').val(result.ZipCode);
+                            $('#txtYearBuilt').val(result.YearBuilt);
+                            $('#txtLastYearRenovated').val(result.YearLastRenovated);
+                            $('#txtNetRentableArea').val(result.NetRentableArea);
+                            $('#txtLandArea').val(result.LandArea);
+                            $('#txtNumberofbuildings').val(result.NumberOfBuildings);
+                            $('#txtNumberofStories').val(result.NumberOfStories);
+                            $('#txtNumberofElevators').val(result.NumberOfElevators);
+                            $('#txtActualTotalParkingSpaces').val(result.ActualTotalParkingSpaces);
+                            $('#txtPropertyManagement').val(result.PropertyManagement);
+                            $('#txtCurrentCashEquity').val(result.CurrentCashEquity);
+                            var ddlConstructionType = $("#ddlConstructionType").data("kendoDropDownList");
+                            if (ddlConstructionType != undefined) {
+                                ddlConstructionType.value($.trim(result.ConstructionTypeId));
+                            }
+                            var ddlOwnershipInterest = $("#ddlOwnershipInterest").data("kendoDropDownList");
+                            if (ddlOwnershipInterest != undefined) {
+                                ddlOwnershipInterest.value($.trim(result.OwnershipInterestId));
+                            }
+                            var ddlPurchasedDeveloped = $("#ddlPurchasedDeveloped").data("kendoDropDownList");
+                            if (ddlPurchasedDeveloped != undefined) {
+                                ddlPurchasedDeveloped.value($.trim(result.PurchasedDevelopedId));
+                            }
+                            var dtPurchaseDate = $("#dtPurchaseDate").data("kendoDatePicker");
+                            if (dtPurchaseDate != undefined) {
+                                dtPurchaseDate.value(result.PurchaseDate);
+                            }
+                            $('#txtPurchasePrice').val(result.PurchasePrice);
+                            var dtLandPurchaseDate = $("#dtLandPurchaseDate").data("kendoDatePicker");
+                            if (dtLandPurchaseDate != undefined) {
+                                dtLandPurchaseDate.value(result.LandPurchaseDate);
+                            }
+                            $('#txtLandPurchasePrice').val(result.LandPurchasePrice);
+                            var dtPropertyDevelopmentDate = $("#dtPropertyDevelopmentDate").data("kendoDatePicker");
+                            if (dtPropertyDevelopmentDate != undefined) {
+                                dtPropertyDevelopmentDate.value(result.PropertyDevelopmentDate);
+                            }
+                            $('#txtPropertyDevelopmentCost').val(result.PropertyDevelopmentCost);
+                            $('#txtConstructionRenovationCosts').val(result.ConstructionRenovationCosts);
+                            var ddlRailServed = $("#ddlRailServed").data("kendoDropDownList");
+                            if (ddlRailServed != undefined) {
+                                ddlRailServed.value($.trim(result.RailServedId));
+                            }
+                            $('#txtNoofloadingdockhigh').val(result.NumberOfLoadingDockHigh);
+                            $('#txtNoofloadingdockgreadlevel').val(result.NumberOfLoadingDockGradeLevel);
+                            $('#txtClearHeight').val(result.ClearHeight);
+                            $('#txtMarketIdentification').val(result.MarketIdentification);
+                            $('#txtSubMarketIdentification').val(result.SubmarketIdentification);
+                            $('#txtSource').val(result.Source);
+                            $('#txtMSA').val(result.MSA);
+                            $('#txtSubMarketVacancy').val(result.SubMarketVacancy);
+                            $('#txtSubjetVacancy').val(result.SubjectVacancy);
+                            $('#txtUnderwrittenVacancy').val(result.UnderwrittenVacancy);
+                            $('#txtAppraisalVacancy').val(result.AppraisalVacancy);
+                            $('#txtSubMarketRentalRate').val(result.SubmarketRentalRate);
+                            $('#txtSubjectRentalRate').val(result.SubjectRentalRate);
+                            $('#txtUnderwrittenRentalRate').val(result.UnderwrittenRentalRate);
+                            $('#txtAppraisalRentalRate').val(result.AppraisalRentalRate);
+                            $('#txtMarketDescription').val(result.MarketDescription);
+                            $('#txtBrokerCommentary').val(result.BrokerCommentary);
+                        }
+                    },
+                    error: function (error) {
+                        alert('Request Status: ' + error.status);
+                    }
+                });
+            }
+        }
+    }
+    function formatJSONDate(jsonDate) {
+        var value = new Date(jsonDate);
+        var dates = value.getMonth() + 1 + "/" + value.getDate() + "/" + value.getFullYear();
+        return dates;
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        if ($("#chkPublish").prop('checked') == true) {
+            //$("#BorrowerName").attr("disabled", "disabled");
+            //$("#TinSecurityNo").attr("disabled", "disabled");
+            //$("#BorrowerType").attr("disabled", "disabled");
+            //$("#BorrowersAddress").attr("disabled", "disabled");
+            $("#chkPublish").attr("disabled", "disabled");            
+            $(':input[type="submit"]').prop('disabled', true);
+
+            var arrNumber = new Array();
+            $('input[type=text]').each(function () {
+                this.attr("disabled", "disabled");
+            })
+        }
+    });
+
+</script>

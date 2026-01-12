@@ -1,0 +1,378 @@
+﻿@model BlockchainModels.Models.DetailedOfferModel
+@using (Html.BeginForm("DetailedOffer", "ManageLoansOffer", FormMethod.Get))
+{
+<div style="overflow-y:scroll;">
+    
+
+
+
+    <div class="contentpanel">
+
+
+        <div class="form-group">
+            <h1 style="color: #69c1b9;margin-left: 10px;">@Html.DisplayFor(model => model.BankName)</h1>
+        </div>
+
+        <div class="form-group">
+            <label class="col-sm-2 control-label " style="color: #69c1b9;">Loan Amount Offered</label>
+            <div class="col-sm-2 comma">
+                @Html.DisplayFor(model => model.LoanAmountOffered, new { @class = "comma" })
+            </div>
+        </div>
+        
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                </div>
+                <h3 class="panel-title">
+                    Property Information
+
+                </h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+
+
+
+                <div class="panel-body" style="display: block;">
+                    
+                    <table class="table table-success mb30 table-bordered">
+                        <tbody>
+                            <tr>
+                                <td width="20%">Property Name</td>
+                                <td width="10%">@Html.DisplayFor(model => model.PropertyName)</td>
+                                <td width="20%">Net Rentable Area</td>
+                                <td class="comma" width="10%">@Html.DisplayFor(model => model.NetRentableArea, new { @class = "comma" })</td>
+                                <td width="20%">Purchase Date</td>
+                                <td width="20%"> @Html.DisplayFor(model => model.PurchaseDate)</td>
+                            </tr>
+                            <tr>
+                                <td>Property Type</td>
+                                <td > @ViewBag.propertyType</td>
+                                <td >Land Area (acres)</td>
+                                <td class="comma" > @Html.DisplayFor(model => model.LandArea, new { @class = "comma decimals" })</td>
+                                <td >Purchase Price</td>
+                                <td  class="comma">@Html.DisplayFor(model => model.PropertyPurchasePrice, new { @class = "comma decimals" })</td>
+                            </tr>
+                            <tr>
+                                <td >Property Sub Type</td>
+                                <td >  @Html.DisplayFor(model => model.PropertySubType)</td>
+                                <td >Number of Buildings</td>
+                                <td class="comma" > @Html.DisplayFor(model => model.NumberOfBuildings, new { @class = "comma" })</td>
+                                <td >Land Purchase Date</td>
+                                <td >@Html.DisplayFor(model => model.LandPurchaseDate)</td>
+                            </tr>
+                            <tr>
+                                <td >Tenancy Type</td>
+                                <td>  @ViewBag.tenancyType</td>
+                                <td >Number of Stories</td>
+                                <td class="comma" >  @Html.DisplayFor(model => model.NumberOfStories, new { @class = "comma" })</td>
+                                <td>Land Purchase Price</td>
+                                <td  class="comma"> @Html.DisplayFor(model => model.LandPurchasePrice, new { @class = "comma" })</td>
+                            </tr>
+                            <tr>
+
+                                <td>Street Address</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.StreetAddress)
+                                </td>
+                                <td>Number of Elevators</td>
+                                <td class=" comma">
+                                    @Html.DisplayFor(model => model.NumberOfElevators, new { @class = "comma" })
+                                </td>
+                                <td>Property Developement Date</td>
+                                <td class="col-sm-2">
+                                    @Html.DisplayFor(model => model.PropertyDevelopmentDate)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>City</td>
+                                <td>
+                                    @ViewBag.city
+                                </td>
+                                <td>Actual Total Parking Spaces</td>
+                                <td class="comma">
+                                    @Html.DisplayFor(model => model.ActualTotalParkingSpaces, new { @class = "comma" })
+                                </td>
+
+                                <td>Property Development Cost</td>
+                                <td class=" comma">
+                                    @Html.DisplayFor(model => model.PropertyDevelopmentCost, new { @class = "comma" })
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Country</td>
+                                <td>
+                                    @ViewBag.Country
+                                </td>
+                                <td>Property management</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.PropertyManagement)
+                                </td>
+                                <td>Construction Ren Costs</td>
+                                <td class="comma">
+                                    @Html.DisplayFor(model => model.ConstructionRenovationCosts, new { @class = "comma" })
+                                </td>
+                            </tr>
+                            <tr class="form-group">
+                                <td>State</td>
+                                <td>
+                                    @ViewBag.state
+                                </td>
+                                <td>Current Cash Equity</td>
+                                <td class=" comma">
+                                    @Html.DisplayFor(model => model.CurrentCashEquity, new { @class = "comma" })
+                                </td>
+                                <td>Rail Served?</td>
+                                <td>
+                                    @ViewBag.railServed
+                                </td>
+                            </tr>
+                            <tr class="form-group">
+
+
+                                <td>Zip Code</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.ZipCode)
+                                </td>
+
+                                <td>Construction Type</td>
+                                <td>
+                                    @ViewBag.constructionType
+                                </td>
+                                <td>No. Of Loading Dock High</td>
+                                <td class="comma">
+                                    @Html.DisplayFor(model => model.NumberOfLoadingDockHigh, new { @class = "comma" })
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td>Year Built</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.YearBuilt)
+                                </td>
+                                <td>Ownership Interest</td>
+                                <td>
+                                    @ViewBag.ownershipInterest
+                                </td>
+                                <td># Loading Dock Grade Level</td>
+                                <td class="comma">
+                                    @Html.DisplayFor(model => model.NumberOfLoadingDockGradeLevel, new { @class = "comma" })
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td>Year Last Renovated</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.YearLastRenovated)
+                                </td>
+
+                                <td>Purchased/Developed</td>
+                                <td>
+                                    @ViewBag.purchasedDeveloped
+                                </td>
+
+                                <td>Clear Hieght(in Feet)</td>
+                                <td class=" comma decimals">
+                                    @Html.DisplayFor(model => model.ClearHeight, new { @class = "comma decimals" })
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>          
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div class="contentpanel">
+            <div class="panel panel-success-alt">
+                <div class="panel-heading">
+                    <div class="panel-btns" style="display: none;">
+                        <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                    </div>
+                    <h3 class="panel-title">
+                        Loan Information
+
+                    </h3>
+                </div>
+                <div class="panel-body" style="display: block;">
+                    <table class="table table-success mb30 table-bordered">
+                        <tbody>
+                            <tr>
+                                <td>Loan Request</td>
+                                <td class=" comma">
+                                    @Html.DisplayFor(model => model.LoanRequest, new { @class = "comma" })
+                                </td>
+
+                                <td>Date Required To Fund</td>
+                                <td class="col-sm-3">
+                                    @Html.DisplayFor(model => model.DateReqToFund)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td >Loan Request / SF</td>
+                                <td class="AddDecimalsComma">
+                                    @Html.DisplayFor(model => model.LoanRequestSf, new { @class = " AddDecimalsComma" })
+                                </td>
+
+                                <td >Prepayment Penalty Type</td>
+                                <td >
+                                    @ViewBag.prepaymentPenaltyType
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >Purpose</td>
+                                <td >
+                                    @ViewBag.purposeType
+                                </td>
+
+                                <td >Recourse / Non-recourse</td>
+                                <td >
+                                    @ViewBag.recourseType
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Purchase Price</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.PurchasePrice)
+                                </td>
+
+                                <td >Lockbox Requirement</td>
+                                <td >
+                                    @ViewBag.lockBoxRequirementId
+                                </td>
+                            </tr>
+
+                            <tr >
+                                <td >Existing Debt</td>
+                                <td class="comma">
+                                    @Html.DisplayFor(model => model.ExistingDebt, new { @class = "comma" })
+                                </td>
+
+                                <td>Split Loan</td>
+                                <td >
+                                    @ViewBag.split
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >Loan Type</td>
+                                <td >
+                                    @ViewBag.LoanType
+                                </td>
+
+                                <td >Lien Position</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.LienPosition)
+                                </td>
+                            </tr>
+
+                            <tr >
+                                <td>Index Type</td>
+                                <td >
+                                    @ViewBag.indexType
+                                </td>
+
+                                <td>Number of Properties Securing Loan</td>
+                                <td class=" comma">
+                                    @Html.DisplayFor(model => model.NoOfPropertiesSecuringLoan, new { @class = "comma" })
+                                </td>
+                            </tr>
+
+                            <tr >
+                                <td >Term (yrs)</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.Term)
+                                </td>
+
+                                <td>Debt yield</td>
+                                <td>
+                                    @ViewBag.debtYieldType
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >Amortization (yrs)</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.Amortization)
+                                </td>
+
+                                <td>Cross Collateralised</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.CrossColateralised)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Index Date</td>
+                                <td>
+                                    @Html.DisplayFor(model => model.IndexDate)
+                                </td>
+
+                                <td>Maximum LTV</td>
+                                <td class="AddDecimalsComma">
+                                    @Html.DisplayFor(model => model.MaximumLTV, new { @class = "AddDecimalsComma" })
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Base Rate</td>
+                                <td class=" AddDecimalsComma">
+                                    @Html.DisplayFor(model => model.BaseRate, new { @class = "AddDecimalsComma" })
+                                </td>
+
+                                <td class="control-label">Minimum DSCR with Actual Loan Constant</td>
+                                <td class=" AddDecimalsComma">
+                                    @Html.DisplayFor(model => model.MinDSCRWithActualLoanConstant, new { @class = "AddDecimalsComma" })
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>Quoted Spread</td>
+                                <td class="AddDecimalsComma">
+                                    @Html.DisplayFor(model => model.QuotedSpread, new { @class = "AddDecimalsComma" })
+                                </td>
+
+                                <td >Minimum DSCR with the Stressed Constant</td>
+                                <td class="AddDecimalsComma">
+                                    @Html.DisplayFor(model => model.MinDSCRWithStressedConstant, new { @class = "AddDecimalsComma" })
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >Total Interest Rate</td>
+                                <td class=" AddDecimalsComma">
+                                    @Html.DisplayFor(model => model.TotalInterestRate, new { @class = "AddDecimalsComma" })
+                                </td>
+
+                                <td>Maximum Stressed LTV</td>
+                                <td class=" AddDecimalsComma">
+                                    @Html.DisplayFor(model => model.MaximumStressedLTV, new { @class = "AddDecimalsComma" })
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                </div>
+            </div>
+        </div><!-- panel-body -->
+    </div>
+    </div>
+    }
+
+
+<style>
+    .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+        padding: 4px;
+    }
+</style>

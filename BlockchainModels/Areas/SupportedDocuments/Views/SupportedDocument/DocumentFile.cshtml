@@ -1,0 +1,52 @@
+﻿@using BlockchainModels.Models
+@model SupportedDocument
+@{
+    ViewBag.Title = "DocumentFile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Async_Save", "SupportedDocuments", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+
+    <div class="mainpanel">
+        <div class="pageheader">
+
+            <div class="pageicon pull-left">
+                <i class="fa fa-home"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li><a href="#"><i class="glyphicon glyphicon-home"></i></a></li>
+                    <li>Dashboard</li>
+                </ul>
+                <h4>Dashboard</h4>
+
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+                       
+                        <button class="btn btn-primary">Update</button>
+                    </div>
+                </div>
+
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                            <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                        </div><!-- panel-btns -->
+                        <h3 class="panel-title">Supported Documents</h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+                        <div class="table-responsive">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+

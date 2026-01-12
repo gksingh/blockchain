@@ -1,0 +1,201 @@
+﻿
+@using BlockchainModels.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "Login";
+    Layout = null;
+}
+
+@*<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Login</title>
+    <link rel="stylesheet" href="~/Content/Themes/assets/plugins/morris/morris.css">
+    <link href="~/Content/Themes/assets/plugins/jquery-circliful/css/jquery.circliful.css" rel="stylesheet" type="text/css" />
+     App css 
+    <link href="~/Content/Themes/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/Themes/assets/css/icons.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/Themes/assets/css/style.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/Themes/assets/css/font/flaticon.css" rel="stylesheet" type="text/css" />
+    <script src="~/Content/Themes/assets/js/modernizr.min.js"></script>
+</head>
+@using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form" }))
+            {
+    @Html.AntiForgeryToken()
+    <body class="login-background">
+        <div class="container contain-wid">
+            <div class="col-8 login-custom">
+                <div class="row">
+                    <div class="col-sm-5 login-user">
+                        <div class="image-btm-logo"></div>
+                        <div>
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger error-d" })
+                            <label for="usr">Email ID<span class="red">*</span></label>
+                            @Html.EditorFor(model => model.UserName, new { @class = "form-control", @placeholder = "Enter your email ID", required = "required" })
+                            @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger error-d" })<br />
+                            <label for="password">Password<span class="red">*</span></label>
+                            @Html.EditorFor(model => model.Password, new { @class = "form-control", @placeholder = "Enter Password", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger error-d" })
+                        </div>
+                        <div class="form-check">
+                            <label class="form-check-label">
+                              
+                                @Html.CheckBoxFor(model => model.RememberMe, new { @class = "form-check-input" })
+                                Remember me
+                            </label>
+                        </div>
+
+                        <div>
+                            <button id="btnSave" name="action" value="Login" class="btn btn-success btn-login">Login</button>
+                        </div>
+                        <div class="error-d">@ViewBag.Error</div>
+                        <br />
+                        <div class="col-sm-6 login-float-left">
+                            New User?
+                            <a href="mailto:support@btm-financial.com?Subject=Registration" target="_top" class="a-login">Sign Up</a>
+
+                        </div>
+                        <div class="col-sm-6 login-float-right">
+                            <a href="mailto:support@btm-financial.com?Subject=Recover Password" target="_top" class="login-float-right">Recover my Password</a>
+                        </div>
+                        <div class="col-sm-6 login-float-left">
+                            @Html.ActionLink("Register as a new user", "Register")
+                        </div>
+
+                    </div>
+                    <div class="col-sm-7 login-back">
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+}
+</html>*@
+@*<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script>
+    $("input[type=text]").addClass("form-control");
+    $("input[type=password]").addClass("form-control");
+
+</script>*@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Chain Responsive Bootstrap3 Admin</title>
+
+    <link href="~/Content/css/style.default.css" rel="stylesheet">
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="js/html5shiv.js"></script>
+    <script src="js/respond.min.js"></script>
+    <![endif]-->
+    <style type="">
+        .form-control{
+            display: block;
+            width: 100%;
+            height: 34px;
+            padding: 6px 12px;
+            font-size: 14px;
+            line-height: 1.42857143;
+            color: #555;
+            background-color: #fff;
+            background-image: none;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+            box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+            -webkit-transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
+            -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+            transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+            -webkit-border-radius: 0px;
+            border-radius: 0px;
+            padding: 5px;
+            height: auto;
+            -moz-box-shadow: none;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+            font-size: 12px
+        }
+    </style>
+</head>
+
+<body class="signin">
+@using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form" }))
+            {
+    @Html.AntiForgeryToken()
+
+    <section>
+
+        <div class="panel panel-signin">
+            <div class="panel-body">
+                <div class="logo text-center">
+                    <img src="~/Content/images/logo-c.png" alt="Chain Logo">
+                </div>
+                <br />
+                <h4 class="text-center mb5">Already a Member?</h4>
+                <p class="text-center">Sign in to your account</p>
+
+                <div class="mb30"></div>
+
+                <form action="#" method="post">
+                    <div class="input-group mb15">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger error-d" })
+                       @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter your email ID", required = "required" } })
+                    @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger error-d" })<br />
+                    </div>
+                    <div class="input-group mb15">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+                        @Html.EditorFor(model => model.Password, new { htmlAttributes =  new { @class = "form-control", @placeholder = "Enter Password", required = "required" } })
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger error-d" })
+                    </div>
+
+                    <div class="clearfix">
+                        <div class="pull-left">
+                            <div class="ckbox ckbox-primary mt10">
+                                <input type="checkbox" id="rememberMe" value="1">
+                                <label for="rememberMe">Remember Me</label>
+                            </div>
+                        </div>
+                        <div class="pull-right">
+                            <button  class="btn btn-success">Sign In <i class="fa fa-angle-right ml5"></i></button>
+                            @*@Html.ActionLink("Register as a new user", "Register", htmlAttributes = new { @class = "form-control",)*@
+                        </div>
+                        <div class="error-d">@ViewBag.Error</div>
+                    </div>
+                </form>
+
+            </div>
+            <div class="panel-footer">
+                <a href="mailto:support@btm-financial.com?Subject=Registration" target="_top" class="a-login">Sign Up</a>
+            <br>
+                <a href="mailto:support@btm-financial.com?Subject=Recover Password" target="_top" class="login-float-right">Recover my Password</a>
+            </div>
+        </div>
+      
+    </section>
+}
+
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    <script src="~/Scripts/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Scripts/js/bootstrap.min.js"></script>
+    <script src="~/Scripts/js/modernizr.min.js"></script>
+    <script src="~/Scripts/js/pace.min.js"></script>
+    <script src="~/Scripts/js/retina.min.js"></script>
+    <script src="~/Scripts/js/jquery.cookies.js"></script>
+    <script src="~/Scripts/js/custom.js"></script>
+</body>
+</html>

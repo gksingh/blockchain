@@ -1,0 +1,86 @@
+﻿@using Kendo.Mvc.UI;
+
+@(Html.Kendo().Grid<BlockchainModels.Models.ExpenseReimbursementCalculation>()
+        .Name("expgrid")
+        .Columns(columns =>
+        {
+            columns.Bound(c => c.Id).Visible(false);
+            columns.Bound(c => c.Tenant);
+            columns.Bound(c => c.SF);
+            columns.Bound(c => c.Prorata);
+            columns.Bound(c => c.CAM);
+            columns.Bound(c => c.RET);
+            columns.Bound(c => c.Insurance);
+            columns.Bound(c => c.AdminFee);
+            //columns.Command(command => { command.Destroy(); }).Width(105);
+            columns.Template(@<text>@Html.ActionLink("Delete", "ExpenseReimbDelete", "ExpenseReimb", new { id = @item.Id, area = "UWInformation" })</text>)
+                .ClientTemplate(Html.ActionLink("Delete", "ExpenseReimbDelete", "ExpenseReimb", new { Id = "#= Id #" }, new { onclick = "deleteConfirmation(event)" }).ToString()).Width(105).Title("Delete");
+        })
+        .ToolBar(toolbar => { toolbar.Create(); })
+        .Events(x => x.DataBound("expgrid_onDataBound"))
+        .Editable(editable => editable.Mode(GridEditMode.InCell).CreateAt(GridInsertRowPosition.Top))
+        .Sortable()
+        .Scrollable()
+        .HtmlAttributes(new { style = "height:400px;" })
+        .DataSource(dataSource => dataSource.Ajax().PageSize(20).Events(events => events.Error("error_handler")).Model(model => model.Id(p => p.Id))
+            .Read(read => read.Action("EditingPopup_Read", "ExpenseReimb").Data("additionalInfo"))
+        //.Destroy(destroy => destroy.Action("Editing_Destroy", "ExpenseReimb"))
+        )
+)
+<script type="text/javascript">
+    function expgrid_onDataBound(arg) {
+        $(".k-grid-delete").click(function () {
+            return false;
+        }); 
+    }
+    function additionalParameter() {
+        var Parm = GetURLParameter();
+        if (Parm != 'ExpenseReimbs?Length=12') {
+            $.ajax({
+                url: '@Url.Action("getIsPublish", "ExpenseReimb")',
+                data: { "FileNo": Parm },
+                type: 'POST',
+                async: false,
+                success: function (result) {
+                    if (result == "false") {
+                        $('#chkPublish').prop('checked', false);
+                        $("#chkPublish").removeAttr("disabled");
+                        $("#txtFileNo").removeAttr("disabled");
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                    else {
+                        $('#chkPublish').prop('checked', true);
+                        $("#chkPublish").attr("disabled", true);
+                        $("#txtFileNo").attr("disabled", true);
+                        $("#btnSave").attr("disabled", true);
+                        $(".k-grid-add").click(function () {
+                            return false;
+                        }); 
+                    }
+                },
+                error:function(ex){
+                    alert('Request status.' + ex.status);
+                }
+            })
+            $('#txtFileNo').val(Parm);
+        }
+        return {
+            FileNo: Parm
+        };
+    }
+
+    function error_handler(e) {
+        if (e.errors) {
+            var message = "Errors:\n";
+            $.each(e.errors, function (key, value) {
+                if ('errors' in value) {
+                    $.each(value.errors, function () {
+                        message += this + "\n";
+                    });
+                }
+            });
+            alert(message);
+        }
+    }
+</script>
+

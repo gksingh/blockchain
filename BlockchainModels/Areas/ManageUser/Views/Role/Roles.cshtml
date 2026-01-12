@@ -1,0 +1,83 @@
+﻿@model IEnumerable<BlockchainModels.Models.Role>
+
+@{
+    ViewBag.Title = "Role";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*@using (Html.BeginForm("Create", "Roles"))
+{
+    @Html.AntiForgeryToken()*@
+<div class="mainpanel">
+    <div class="pageheader">
+        <div class="pageicon pull-left">
+            <i class="fa fa-home"></i>
+        </div>
+        <div class="media-body">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="glyphicon glyphicon-home"></i></a></li>
+                <li>Borrower Information</li>
+            </ul>
+            <h4>Borrower Information</h4>
+
+        </div><br>
+        <div class="contentpanel">
+            <div class="media-options">
+                <div class="pull-right">
+                    @*<button type="submit" class="btn btn-primary">Create</button>*@   
+                    @Html.ActionLink("Create", "Create", new { @class="btn btn-primary" }) 
+
+                </div>
+            </div>
+            <div class="panel panel-success-alt">
+                <div class="panel-heading">
+                    <div class="panel-btns" style="display: none;">
+                        <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                        <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                    </div><!-- panel-btns -->
+                    <h3 class="panel-title">Borrower Information</h3>
+                </div>
+                <div class="panel-body" style="display: block;">
+                    <div class="form-group">
+                       
+                        <table class="table table-success mb30 table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.RoleName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Permissions)
+                                    </th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.RoleName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Permissions)
+                                        </td>
+                                        <td>
+                                            @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+                                            @Html.ActionLink("Details", "Details", new { id = item.Id }) |
+                                            @Html.ActionLink("Delete", "Delete", new { id = item.Id })
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div><!-- panel-body -->
+            </div>
+        </div><!-- media -->
+    </div><!-- pageheader -->
+
+
+
+</div><!-- mainpanel -->
+@*}*@

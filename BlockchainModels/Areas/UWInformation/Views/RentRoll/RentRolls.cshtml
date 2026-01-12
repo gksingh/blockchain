@@ -1,0 +1,172 @@
+﻿
+@{
+    ViewBag.Title = "RentRolls";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*@using (Html.BeginForm("SaveUser", "UserInformation", FormMethod.Post))
+{*@
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="pageicon pull-left">
+                <i class="fa fa-building-o"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>RentRoll</h4>
+
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+ 
+                        @Html.CheckBox("chkPublish") Save in Block chain
+                        <input id="btnSave" type="submit" value="Update" onclick="return saveRentRoll();" class="btn btn-primary">
+
+                    </div>
+                </div>
+
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                        </div>
+                        <h3 class="panel-title">Rent Roll</h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+                        @*<div class="form-group">
+                            <label class="col-sm-2 control-label">File No</label>
+                            <div class="col-sm-2">
+                                @Html.TextBox("txtFileNo", null, new { @class = "form-control",@readonly="readonly" })
+                                @Html.TextBox("txtFileNo", null, new { @class = "form-control" })
+                            </div>
+                        </div>*@
+                        <div class="form-group">
+                            @Html.Partial("_RentRollGrid")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@*}*@
+
+    <script type="text/javascript">
+    function deleteConfirmation(event) {
+        var r = confirm("Do you want to delete rent rolls!");
+        if (r == true) {
+            //do nothing
+        } else {
+            event.preventDefault();
+        }
+    }
+    function gvRentRoll_onDataBound(arg) {
+        $(".k-grid-delete").click(function () {
+            return false;
+        });
+    }
+
+    function error_handler(e) {
+        if (e.errors) {
+            var message = "Errors:\n";
+            $.each(e.errors, function (key, value) {
+                if ('errors' in value) {
+                    $.each(value.errors, function () {
+                        message += this + "\n";
+                    });
+                }
+            });
+            alert(message);
+        }
+    }
+    function GetURLParameter() {
+        var sPageURL = window.location.href;
+        var indexOfLastSlash = sPageURL.lastIndexOf("/");
+
+        if (indexOfLastSlash > 0 && sPageURL.length - 1 != indexOfLastSlash)
+            return sPageURL.substring(indexOfLastSlash + 1);
+        else
+            return 0;
+    }
+
+    function additionalParameter() {
+        debugger;
+        var Parm = GetURLParameter();
+        if (Parm != 'RentRolls?Length=12') {
+            $.ajax({
+                url: '@Url.Action("getIsPublish", "RentRoll")',
+                data: { "FileNo": Parm },
+                type: 'POST',
+                async: false,
+                success: function (result) {
+                    if (result == "false") {
+                        $('#chkPublish').prop('checked', false);
+                        $("#chkPublish").removeAttr("disabled");
+                        $("#txtFileNo").removeAttr("disabled");
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                    else {
+                        $('#chkPublish').prop('checked', true);
+                        $("#chkPublish").attr("disabled", true);
+                        $("#txtFileNo").attr("disabled", true);
+                        $("#btnSave").attr("disabled", true);
+                        $(".k-grid-add").click(function () {
+                            return false;
+                        });
+                    }
+                },
+                error:function(ex){
+                    alert('Request status.' + ex.status);
+                }
+            })
+            $('#txtFileNo').val(Parm);
+        }
+        return {
+            FileNo: Parm
+        };
+    }
+    function saveRentRoll() {
+        debugger;
+        var grid = $("#gvRentRoll").data("kendoGrid"),
+            parameterMap = grid.dataSource.transport.parameterMap;
+        var isPublish = $('#chkPublish').is(":checked");
+       // var fileNo = $('#txtFileNo').val();
+        var url = window.location.href;
+        var fileNo = url.split('/').pop();
+        //get the new and the updated records
+        var currentData = grid.dataSource.data();
+        var updatedRecords = [];
+        var newRecords = [];
+
+        for (var i = 0; i < currentData.length; i++) {
+            if (currentData[i].isNew()) {
+                //this record is new
+                newRecords.push(currentData[i].toJSON());
+            } else if (currentData[i].dirty) {
+                updatedRecords.push(currentData[i].toJSON());
+            }
+        }
+        //this records are deleted
+        //var deletedRecords = [];
+        //for (var i = 0; i < grid.dataSource._destroyed.length; i++) {
+        //    deletedRecords.push(grid.dataSource._destroyed[i].toJSON());
+        //}
+        var data = {};
+        $.extend(data, parameterMap({ updated: updatedRecords }), parameterMap({ new: newRecords }), parameterMap({ fileNo: fileNo }), parameterMap({ isPublish: isPublish }));
+        $.ajax({
+            url: '@Url.Action("UpdateCreateDeleteRentRoll", "RentRoll")',
+            data: data,
+            type: "POST",
+            error: function () {
+                //Handle the server errors using the approach from the previous example
+            },
+            success: function () {
+                grid.dataSource._destroyed = [];
+                grid.dataSource.read();
+            }
+        })
+    }
+    </script>
+

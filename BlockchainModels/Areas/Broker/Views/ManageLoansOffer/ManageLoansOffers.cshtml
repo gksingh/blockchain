@@ -1,0 +1,99 @@
+﻿
+@using Kendo.Mvc.UI;
+@{
+    ViewBag.Title = "ManageLoansOffers";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    h6 {
+        color: red;
+        font-size: 10px;
+        margin: 0;
+    }
+</style>
+@using (Html.BeginForm("ManageLoansOffers", "ManageLoansOffers", FormMethod.Post))
+{
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="pageicon pull-left">
+                <i class="fa fa-home"></i>
+            </div>
+            <div class="media-body">               
+                <h4>Manage Loans Offers</h4>
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    
+                </div>
+
+                <div class="panel panel-success-alt">
+                   
+                    <div class="panel-body" style="display: block;">
+
+                        @(Html.Kendo().Grid<BlockchainModels.Models.BorrowerStatus>()
+            .Name("LoanAmountOfferedList")
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.Id).Width(70).Title("Application Id").Width(150);
+                columns.Bound(c => c.BorrowerName).Width(150).Title("Borrower Name");
+                columns.Bound(c => c.PropertyName).Width(150).Title("Property Name");
+                columns.Bound(c => c.LoanAmountRequested).Width(180).Title("Loan Amount Requested").Format("{0:n0}");
+                columns.Bound(c => c.FinalLoanAmount).Width(180).Title("Loan Amount Offered").Format("{0:n0}");
+                columns.Bound(c => c.UserName).Width(150).Title("Lender Name");
+                columns.Bound(c => c.Status).Width(70).Title("Status");
+                columns.Template(@<text><a href='mailto:"+#= BorrowerEmail#+"?subject=LoanStatus'>Contact Bank</a></text>)
+.ClientTemplate("<a href='mailto:#= BankerEmail#?subject=LoanStatus'>Contact Bank</a>").Title("Contact").Width(60);
+
+
+            @*columns.Template(
+                    @<text> @Html.ActionLink("View Detailed Offer", "ManageLoansOffer", "DetailedOffer", new { loanId = @item.Id, bankId = @item.CreatedBy }) </text>)
+ .ClientTemplate("<a href='/Broker/ManageLoansOffer/DetailedOffer/#= Id#/#= CreatedBy#'>View Detailed Offer</ a>").Title("Offer Details").Width(200);*@
+
+                columns.Template(@<text>@Html.ActionLink("View Detailed Offer", "DetailedOffer", "ManageLoansOffer", new { loanId = @item.Id, bankId = @item.UserID, area = "Broker" })</text>)
+                        .ClientTemplate(Html.ActionLink("View Detailed Offer", "DetailedOffer", "ManageLoansOffer", new { Id = "#= Id #/#= UserID#", area = "Broker" }, null).ToString()).Width(200).Title("Offer Details");
+
+
+
+            })
+            .HtmlAttributes(new { style = "height: 385px;" })
+            .Scrollable()
+            .Sortable()
+            .Resizable(resizable => resizable.Columns(true))
+            .Reorderable(reorderable => reorderable.Columns(true))
+            .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+            .DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("GetManageLoansOffers", "ManageLoansOffer").Data("LoanAmountOfferedList_data")).PageSize(10)
+            )
+                        )
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+    //var detailsTemplate = kendo.template($("#template").html());
+
+        function LoanAmountOfferedList_data() {
+            var url = window.location.href;
+            debugger;
+            var value = url.substring(url.lastIndexOf('/') + 1);
+            return {
+                LoanNo: value
+            };
+        }
+
+    function showDetails(e) {
+        //e.preventDefault();
+
+        //var dataItem = this.dataItem($(e.currentTarget).closest("tr"));
+        //var wnd = $("#Details").data("kendoWindow");
+
+        //wnd.content(detailsTemplate(dataItem));
+        //wnd.center().open();
+    }
+    </script>
+}
+

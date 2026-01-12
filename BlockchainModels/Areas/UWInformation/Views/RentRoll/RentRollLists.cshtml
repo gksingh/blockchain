@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "RentRollLists";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    h6 {
+        color: red;
+        font-size: 10px;
+        margin: 0;
+    }
+</style>
+@using (Html.BeginForm("RentRollLists", "RentRoll", FormMethod.Post))
+{
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="pageicon pull-left">
+                <i class="fa fa-home"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li><a href="#"><i class="glyphicon glyphicon-home"></i></a></li>
+                    <li>RentRoll List</li>
+                </ul>
+                <h4>RentRoll List</h4>
+
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+                    </div>
+                </div>
+
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                        </div>
+                        <h3 class="panel-title">RentRoll List</h3>
+                        <h3 class="panel-title" style="float:right">
+                            @Html.ActionLink("Rent Roll", "RentRolls", "RentRoll", new { area = "UWInformation" })
+                        </h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+
+                        @(Html.Kendo().Grid<BlockchainModels.Models.FileTransaction>()
+                                    .Name("gvRentRollList")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(c => c.FileNo).Width(400).Title("File No");
+                                        columns.Bound(c => c.TransactionHash).Width(400).Title("Transaction Hash");
+
+                                        columns.Template(@<text>@Html.ActionLink("Edit", "ExpenseReimbs", "ExpenseReimb", new { FileNo = @item.FileNo })</text>)
+                                        .ClientTemplate("<a href='/UWInformation/RentRoll/RentRolls/#= FileNo#'>Edit</a>")
+                                        .Title("Edit");
+                                columns.Template(@<text>@Html.ActionLink("Delete", "BorrowerInformationsDelete", "BorrowerInformation", new { FileNo = @item.FileNo })</text>)
+                                .ClientTemplate("<a href='/BorrowerInformation/BorrowerInformation/BorrowerInformationsDelete/#= FileNo#' onclick='deleteConfirmation(event)'>Delete</a>")
+                                .Title("Delete");
+                    })
+                    .HtmlAttributes(new { style = "height: 385px;" })
+                    .Scrollable()
+                    .Sortable()
+                    .Resizable(resizable => resizable.Columns(true))
+                    .Reorderable(reorderable => reorderable.Columns(true))
+                    .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+                    .DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("getFileTransaction", "RentRoll")).PageSize(10)
+                    )
+                        )
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    function deleteConfirmation(event) {
+        var r = confirm("Do you want to delete borrower!");
+        if (r == true) {
+            //do nothing
+        } else {
+            event.preventDefault();
+        }
+    }
+</script>
+
+

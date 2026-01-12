@@ -1,0 +1,377 @@
+﻿@using BlockchainModels.Models
+@model List<UnderwritingIncome>
+@{
+    ViewBag.Title = "UWIncome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm())
+{
+
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="media">
+                <div class="pageicon pull-left">
+                    <i class="fa fa-building-o"></i>
+                </div>
+                <div class="media-body">
+                    <ul class="breadcrumb">
+                        <li></li>
+                    </ul>
+                    <h4>UnderwritingIncome</h4>
+                </div>
+            </div>
+        </div>
+        <div class="contentpanel">
+            <div class="media-options">
+                <div class="pull-right">
+                    @Html.CheckBoxFor(model => model.FirstOrDefault().IsBlockchainSaved) Save in Block chain
+                    <input type="submit" value="Update" class="btn btn-primary" />
+                </div>
+            </div>
+            <div class="panel panel-success-alt">
+                <div class="panel-heading">
+                    <div class="panel-btns" style="display: none;">
+                        <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                        <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                    </div><!-- panel-btns -->
+                    <h3 class="panel-title">Underwriting</h3>
+                </div>
+                <div class="panel-body" style="display: block;">
+                    <div class="table-responsive" style="overflow:auto">
+                        <table class="table table-success mb30 table-bordered">
+                            <thead>
+                                <tr>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td style="visibility:hidden">
+                                    @Html.HiddenFor(x => x[i].Id)
+                                </td>
+                    }
+
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Income")</th>
+
+                                    @*<td colspan="2">
+
+
+                                </td>*@
+
+                                    @for (int i = 0; i < Model.Count() - 3; i++)
+                            {
+
+                                if (i == 0 || i == 2 || i == 4 || i == 6)
+                                {
+                                    <td>@Html.TextBoxFor(x => x[i].YearName)</td>
+                        }
+                        else
+                        {
+                            <td></td>
+                }
+            }
+
+
+                                    <td colspan="2" class="text-center"> BTM Underwriting</td>
+                                    <td class="text-center">Comments</td>
+
+                                </tr>
+                                <tr>
+                                    <th width="15%">@Html.DisplayName("")</th>
+                                    <td width="8%"></td>
+                                    <td width="8%">$/Sq. Ft.</td>
+                                    <td width="8%"></td>
+                                    <td width="8%">$/Sq. Ft.</td>
+                                    <td width="8%"></td>
+                                    <td width="8%">$/Sq. Ft.</td>
+                                    <td width="8%"></td>
+                                    <td width="8%">$/Sq. Ft.</td>
+                                    <td width="8%"></td>
+                                    <td width="8%">$/Sq. Ft.</td>
+                                    <td width="8%"></td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Gross Potential Rent")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].GrossPotentialRent)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Percentage Rent")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].PercentageRent)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Cam Recoveries")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].CamRecoveries)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Real State Taxes")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].RealStateTaxes)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Insurance")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].Insurance)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Lump Sum Recoveries")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].LumpSumRecoveries)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Utility Income")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].UtilityIncome)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Other")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].Other)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Total Recoveries")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].TotalRecoveries)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Total Gross Potential Income")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].TotalGrossPotentialIncome)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Less Economic Vacancy")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].LessEconomicVacancy)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Less OTHER")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].LessEconomicVacancy)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Total Economic Vacancy")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].LessEconomicVacancy)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("EXPENSES")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                string abc = "<td colspan=" + i + "></td>";
+                            }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Effective Gross Income")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].EffectiveGrossIncome)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Management Fess")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ManagementFess)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Real State Taxes")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ExpRealStateTaxes)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Insurance")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ExpInsurance)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Utilities")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ExpUtilities)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Payroll")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ExpPayroll)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Repairs And Maintenance")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].RepairAndMaintenance)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Contract Services")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ContractServices)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("General And Administrative")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].GeneralAndAdministrative)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Professional Fees")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ProfessionalFees)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Advertising")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].Advertising)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("GroundRent")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].GroundRent)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Other")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ExpOther)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Total Operating Expenses")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].TotalOperatingExpenses)</td>
+                    }
+                                </tr>
+
+                                <tr>
+                                    <th>@Html.DisplayName("NOI Before Rep Reserves")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].NoiBeforeRepReserves)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Replacement Reserve")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].ReplacementReserve)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("NOI After RepReserves")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].NoiAfterRepReserves)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Tenant Improvements")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].TenantImprovements)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Leasing Commisions")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].LeasingCommisions)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Total Leasing Costs")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].TotalLeasingCosts)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Cashflow Before Debt Services")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].CashflowBeforeDebtServices)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Debt Service")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].DebtService)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("Net Cashflow")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].NetCashflow)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("DSC Ratio NOI")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].DSCRatioNOI)</td>
+                    }
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayName("DSC Ratio NetCash flow")</th>
+                                    @for (int i = 0; i < Model.Count(); i++)
+                            {
+                                <td>@Html.TextBoxFor(x => x[i].DSCRationNetCashflow)</td>
+                    }
+                                </tr>
+
+                            </thead>
+                        </table>
+                    </div>
+                </div><!-- panel-body -->
+            </div>
+        </div><!-- media -->
+    </div><!-- pageheader -->
+
+    @*@Html.HiddenFor(m => m.Id)*@
+}
+

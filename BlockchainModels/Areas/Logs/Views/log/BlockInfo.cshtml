@@ -1,0 +1,172 @@
+﻿@model BlockchainModels.Models.BlockChainInfo
+@{
+    ViewBag.Title = "Logs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .chain {
+        border-left: 2px solid #69c1b9;
+        height: 50px;
+        border-style: dotted;
+        border-top: 0px;
+        border-bottom: 0px;
+        border-right: 0px;
+    }
+
+    .mr-0 {
+        margin: 0px;
+    }
+
+    .panel-success {
+        border-color: #69c1b9;
+    }
+
+    .panel-heading:nth-child(3n+1) {
+        color: #fff !important;
+        background-color: #69c1b9 !important;
+        border-color: #69c1b9 !important;
+    }
+
+    .panel-heading:nth-child(3n+2) {
+        color: #31708f !important;
+        background-color: #d9edf7 !important;
+        border-color: #bce8f1 !important;
+    }
+
+    .panel-heading:nth-child(3n+3) {
+        color: #a94442 !important;
+        background-color: #f2dede !important;
+        border-color: #ebccd1 !important;
+    }
+</style>
+<link href="~/Content/css/getorgchart.css" rel="stylesheet" />
+<div class="mainpanel">
+    <div class="pageheader">
+
+        <div class="pageicon pull-left">
+            <i class="fa fa-building-o"></i>
+        </div>
+        <div class="media-body">
+            <ul class="breadcrumb">
+                <li></li>
+            </ul>
+            <h4>Logs @Model.fileNo</h4>
+
+        </div>
+    </div>
+    <br>
+    <div class="contentpanel">
+        <div class="media-options">
+
+            <div class="pull-right">
+            </div>
+        </div>
+        <div class="row" id="block">
+
+            @if (Model.fileNo != "")
+            {
+                <div class='col-sm-8 col-sm-offset-2 itr'>
+                    <div class='panel  mr-0  panel-success' id='0'>
+                        <div class='panel-heading'>
+                            <div class='pull-right'>
+                                <div class='ckbox ckbox-default'>                                   
+                                </div>
+                            </div>
+                            <h3 class='panel-title'>Block Informations about @Model.heading</h3>
+                        </div>
+                        
+                        <div class='panel-body'>
+
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'> Block Hash</div>
+                                <div class='col-md-6'>@Model.blockResponse.Hash</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Tx Id</div>
+                                <div class='col-md-6'>@Model.txid</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Difficulty Level</div>
+                                <div class='col-md-6'>@Model.blockResponse.Difficulty</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Miner</div>
+                                <div class='col-md-6'>@Model.blockResponse.Miner</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Nonce</div>
+                                <div class='col-md-6'>@Model.blockResponse.Nonce</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Time</div>
+                                <div class='col-md-6'>@Model.blockResponse.DateAndTime</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Size</div>
+                                <div class='col-md-6'>@Model.blockResponse.Size</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Previous Block Hash</div>
+                                <div class='col-md-6'>@Model.blockResponse.PreviousBlockHash</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Next Block Hash</div>
+                                <div class='col-md-6'>@Model.blockResponse.NextBlockHash</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Height</div>
+                                <div class='col-md-6'>@Model.blockResponse.Height</div>
+                            </div>
+                            <div class='well well-sm row'>
+                                <div class='col-md-3'>Blockchain Data</div>
+                                <div class='col-md-6'>@Model.blockResponse.ActualData</div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            }
+
+       
+
+
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script>
+
+    $(document).ready(function () {
+
+        //add();
+    });
+
+
+
+    function add() {
+        var l = 2;
+
+
+        for (var i = 0; i < l; i++) {
+
+            $("#block").append("<div class='col-sm-8 col-sm-offset-2 itr'><div class='panel  mr-0  panel-success' id= '0' ><div class='panel-heading'><div class='pull-right'><div class='ckbox ckbox-default'><input type='checkbox' value=val_" + i + " id=chk_" + i + " name='check'><label for=chk_" + i + ">Select to Copy</label></div></div><h3 class='panel-title'>Block</h3></div><div class='panel-body'> <div class='well well-sm row'><div class='col-md-6'> Block Name</div><div class='col-md-6'>H5</div></div><div class='well well-sm row'><div class='col-md-6'>Hash Code</div><div class='col-md-6'>asd45as4dasd8ad4a4ds4a48</div></div></div></div></div >");
+
+
+            if (i < l - 1) {
+                $("#block").append("<div class='col-sm-6 col-sm-offset-6 chain'></div>")
+            }
+        }
+
+        //<div class='col-sm-6 col-sm-offset-6 chain'></div>
+
+
+        $("input[name='check']:checked").click(function () {
+
+            console.log($(this).val());
+        });
+
+    }
+</script>

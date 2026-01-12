@@ -1,0 +1,110 @@
+﻿@using BlockchainModels.Models
+@using Kendo.Mvc.UI;
+@model UserInfo
+@{
+    ViewBag.Title = "BorrowerList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    h6 {
+        color: red;
+        font-size: 10px;
+        margin: 0;
+    }
+</style>
+@using (Html.BeginForm("BorrowerList", "BorrowerInformation", FormMethod.Post))
+{
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="pageicon pull-left">
+                <i class="fa fa-home"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li><a href="#"><i class="glyphicon glyphicon-home"></i></a></li>
+                    <li>Borrower List</li>
+                </ul>
+                <h4>Borrower List</h4>
+
+            </div><br>
+            <div class="contentpanel">
+                <div class="media-options">
+                    <div class="pull-right">
+                        @*Publish In Blockchain
+                            @Html.CheckBox("chkPublish")
+                            <input type="submit" value="Update" class="btn btn-primary">*@
+                    </div>
+                </div>
+
+                <div class="panel panel-success-alt">
+                    <div class="panel-heading">
+                        <div class="panel-btns" style="display: none;">
+                            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                        </div>
+                        <h3 class="panel-title">Borrower List</h3>
+                        <h3 class="panel-title" style="float:right"><a href="/BorrowerInformation/BorrowerInformation/BorrowerInformations/">Add New Borrower</a></h3>
+                    </div>
+                    <div class="panel-body" style="display: block;">
+
+                        @(Html.Kendo().Grid<BlockchainModels.Models.BorrowerInfo>()
+.Name("gvBorrowerList")
+.Columns(columns =>
+{
+columns.Bound(c => c.Id).Visible(false);
+columns.Bound(c => c.FileNo).Width(50);
+columns.Bound(c => c.BorrowerName).Width(150);
+columns.Bound(c => c.TinSecurityNo).Width(150);
+columns.Bound(c => c.BorrowerType).Width(100);
+columns.Bound(c => c.BorrowersAddress).Width(100);
+columns.Bound(c => c.TransactionHash).Width(200);
+columns.Template(@<text>
+                        @Html.ActionLink("Edit", "BorrowerInformations", "BorrowerInformation", new { id = @item.Id })
+                    </text>)
+.ClientTemplate("<a href='/BorrowerInformation/BorrowerInformation/BorrowerInformations/#= Id#'>Edit</a>")
+.Title("Edit");
+
+columns.Template(@<text>
+                        @Html.ActionLink("Add New", "BorrowerInformationsAddNew", "BorrowerInformation", new { id = @item.Id })
+                    </text>)
+.ClientTemplate("<a href='/BorrowerInformation/BorrowerInformation/BorrowerInformationsAddNew/#= Id#'>Add</a>")
+.Title("Add");
+
+columns.Template(@<text>
+                        @Html.ActionLink("Delete", "BorrowerInformationsDelete", "BorrowerInformation", new { id = @item.Id })
+                    </text>)
+.ClientTemplate("<a href='/BorrowerInformation/BorrowerInformation/BorrowerInformationsDelete/#= Id#' onclick='deleteConfirmation(event)'>Delete</a>")
+.Title("Delete");
+})
+.HtmlAttributes(new { style = "height: 385px;" })
+.Scrollable()
+.Sortable()
+.Resizable(resizable => resizable.Columns(true))
+.Reorderable(reorderable => reorderable.Columns(true))
+.Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+.DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("getBorrowerList", "BorrowerInformation")).PageSize(10)
+)
+                        )
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    function deleteConfirmation(event) {
+        var r = confirm("Do you want to delete borrower!");
+        if (r == true) {
+           //do nothing
+        } else {
+            event.preventDefault();
+        }
+
+     
+       
+    }
+</script>
+

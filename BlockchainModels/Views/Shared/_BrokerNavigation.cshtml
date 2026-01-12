@@ -1,0 +1,28 @@
+﻿<ul class="nav nav-pills nav-stacked">
+    <li class="" id="NewLoanApplications">
+        <a href="@Url.Action("NewLoanApplications","NewLoanApplication",new { area = "Broker" })">
+            <i class="fa fa-bank"></i> <span>New Loan Applications</span>
+        </a>
+    </li>
+
+    @*<li class="" id="Dashboards">
+            <a href="@Url.Action("SupportedDocuments","SupportedDocument",new { area = "Broker" })">
+                <i class="fa fa-home"></i> <span>SupportedDocuments</span>
+            </a>
+        </li>*@
+
+    <li class="" id="ManageLoans">
+        <a href="@Url.Action("ManageLoans","ManageLoan",new { area = "Broker" })">
+            <i class="fa fa-edit"></i> <span>Manage Loans</span>
+        </a>
+    </li>
+
+
+    <li class="" id="Logs">
+        <a href="@Url.Action("Logs","Log",new { area = "Logs" })">
+            <i class="fa  fa-history"></i> <span>Logs</span>
+        </a>
+    </li>
+  
+
+</ul>

@@ -1,0 +1,671 @@
+﻿@using BlockchainModels.Models
+@model UWDealDetail
+<div class="media-options">
+
+    <div class="pull-right">
+        @Html.CheckBoxFor(m => m.IsBlockChainSaved)
+        Save in Block chain
+        <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-8">
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">Transaction Summary</h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                @*<div class="form-group">
+                    <label class="col-sm-3 control-label">File No.</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.FileNo, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label"></label>
+                    <div class="col-sm-3">
+
+                    </div>
+                </div>*@
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Loan Request</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.LoanRequest, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Date Required to Fund</label>
+                    <div class="col-sm-3">
+                        @(Html.Kendo().DatePicker()
+                                        .Name("DateReqToFund")
+                                        .HtmlAttributes(new { @class = "form-control", title = "datepicker" })
+                        )
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Loan Request/SF</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.LoanRequestSf, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Prepayment Penalty Type</label>
+                    <div class="col-sm-3">
+                        @*@Html.TextBoxFor(m => m.PrepaymentPenaltyType, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                           .Name("PrepaymentPenaltyTypeId")
+                                           .HtmlAttributes(new { @class = "form-control" })
+                                           .OptionLabel("Select Option")
+                                           .DataTextField("OptionName")
+                                           .DataValueField("Id")
+                                           .DataSource(source =>
+                                           {
+                                               source.Read(read =>
+                                               {
+                                                   read.Action("GetPrepaymentPenaltyTypeList", "DealsDetail");
+                                               });
+                                           })
+                        )
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Purpose</label>
+                    <div class="col-sm-3">
+                        @*@Html.TextBoxFor(m => m.Purpose, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                          .Name("PurposeId")
+                                          .HtmlAttributes(new { @class = "form-control" })
+                                          .OptionLabel("Select Option")
+                                          .DataTextField("OptionName")
+                                          .DataValueField("Id")
+                                          .DataSource(source =>
+                                          {
+                                              source.Read(read =>
+                                              {
+                                                  read.Action("GetPurposeList", "DealsDetail");
+                                              });
+                                          })
+                        )
+                    </div>
+                    <label class="col-sm-3 control-label">Recourse/Non-recourse</label>
+                    <div class="col-sm-3">
+                        @*@Html.TextBoxFor(m => m.Recourse, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                             .Name("RecourseId")
+                                             .HtmlAttributes(new { @class = "form-control" })
+                                             .OptionLabel("Select Option")
+                                             .DataTextField("OptionName")
+                                             .DataValueField("Id")
+                                             .DataSource(source =>
+                                             {
+                                                 source.Read(read =>
+                                                 {
+                                                     read.Action("GetRecourseList", "DealsDetail");
+                                                 });
+                                             })
+                        )
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Puchase Price</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.PurchasePrice, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Lockbox Requirement</label>
+                    <div class="col-sm-3">
+                        @*@Html.TextBoxFor(m => m.LockBoxRequirement, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                            .Name("LockBoxRequirementId")
+                                            .HtmlAttributes(new { @class = "form-control" })
+                                            .OptionLabel("Select Option")
+                                            .DataTextField("OptionName")
+                                            .DataValueField("Id")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetLockBoxRequirementList", "DealsDetail");
+                                                });
+                                            })
+                        )
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Existing Debt</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.ExistingDebt, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Split Loan</label>
+                    <div class="col-sm-3">
+                        @*@Html.TextBoxFor(m => m.SplitLoan, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                        .Name("SplitLoanId")
+                                        .HtmlAttributes(new { @class = "form-control" })
+                                        .OptionLabel("Select Option")
+                                        .DataTextField("OptionName")
+                                        .DataValueField("Id")
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetSplitLoanList", "DealsDetail");
+                                            });
+                                        })
+                        )
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Loan Type</label>
+                    <div class="col-sm-3">
+                        @*@Html.TextBoxFor(m => m.LoanType, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                            .Name("LoanTypeId")
+                                            .HtmlAttributes(new { @class = "form-control" })
+                                            .OptionLabel("Select Option")
+                                            .DataTextField("OptionName")
+                                            .DataValueField("Id")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetLoanTypeList", "DealsDetail");
+                                                });
+                                            })
+                        )
+                    </div>
+                    <label class="col-sm-3 control-label">Lien Position</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.LienPosition, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Index Type</label>
+                    <div class="col-sm-3">
+                        @*@Html.TextBoxFor(m => m.IndexType, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                            .Name("IndexTypeId")
+                                            .HtmlAttributes(new { @class = "form-control" })
+                                            .OptionLabel("Select Option")
+                                            .DataTextField("OptionName")
+                                            .DataValueField("Id")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetIndexTypeList", "DealsDetail");
+                                                });
+                                            })
+                        )
+                    </div>
+                    <label class="col-sm-3 control-label">Number of Properties Securing Loan</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.NoOfPropertiesSecuringLoan, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Term(years)</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.Term, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Debt Yeild</label>
+                    <div class="col-sm-3">
+                        @*@Html.TextBoxFor(m => m.DebtYeild, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                            .Name("DebtYeildId")
+                                            .HtmlAttributes(new { @class = "form-control" })
+                                            .OptionLabel("Select Option")
+                                            .DataTextField("OptionName")
+                                            .DataValueField("Id")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetDebtYeildList", "DealsDetail");
+                                                });
+                                            })
+                        )
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Amortization(years)</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.Amortization, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Cross Collateralised</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.CrossColateralised, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Index Date</label>
+                    <div class="col-sm-3">
+                        @(Html.Kendo().DatePicker()
+                                        .Name("IndexDate")
+                                        .HtmlAttributes(new { @class = "form-control", title = "datepicker" })
+                        )
+                    </div>
+                    <label class="col-sm-3 control-label">Maximum LTV</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.MaximumLTV, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Base Rate</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.BaseRate, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Minimum DSCR with Actual Loan Constant</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.MinDSCRWithActualLoanConstant, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Quoted Spread</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.QuotedSpread, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Minimum DSCR with the Stressed Constant</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.MinDSCRWithStressedConstant, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Total Interest Rate</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.TotalInterestRate, null, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-3 control-label">Maximum Stressed LTV</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(m => m.MaximumStressedLTV, null, new { @class = "form-control" })
+                    </div>
+                </div><br><br><br><br>
+            </div><!-- panel-body -->
+        </div>
+    </div>
+
+
+    <div class="col-sm-4">
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">Contacts</h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Originator</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.Originator, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Originator Office</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.OriginatorOffice, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Broker</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.Broker, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Brokerage Company</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.BrokerageCompany, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">State</label>
+                    <div class="col-sm-7">
+                        @*@Html.TextBoxFor(m => m.City, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                                .Name("StateId")
+                                                .HtmlAttributes(new { @class = "form-control" })
+                                                .OptionLabel("Select Option")
+                                                .DataTextField("Name")
+                                                .DataValueField("Id")
+                                                .DataSource(source =>
+                                                {
+                                                    source.Read(read =>
+                                                    {
+                                                        read.Action("GetStateList", "DealsDetail");
+                                                    });
+                                                })
+                        )
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">City</label>
+                    <div class="col-sm-7">
+                        @*@Html.TextBoxFor(m => m.State, null, new { @class = "form-control" })*@
+                        @(Html.Kendo().DropDownList()
+                                               .Name("CityId")
+                                               .HtmlAttributes(new { @class = "form-control" })
+                                               .OptionLabel("Select Option")
+                                               .DataTextField("Name")
+                                               .DataValueField("Id")
+                                               .DataSource(source =>
+                                               {
+                                                   source.Read(read =>
+                                                   {
+                                                       read.Action("GetCityList", "DealsDetail").Data("filterCity");
+                                                   }).ServerFiltering(true);
+                                               })
+                                             .Enable(false)
+                                            .AutoBind(false)
+                                            .CascadeFrom("StateId")
+                        )
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Phone Number</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.PhoneNumber, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Fax Number</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.FaxNumber, null, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div><!-- panel-body -->
+        </div>
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">Securitization Details</h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Deal Name</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.DealName, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Lead Underwriter</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.LeadUnderwriter, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Trustee Loan Number</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.TrusteeLoanNumber, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Prospectus Loan Id</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.ProspectusLoanId, null, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div><!-- panel-body -->
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-5">
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">Loan Dynamics</h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Loan @@ Minimum DSCR</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.LoanMinDSCR, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Loan @@ Stressed DSCR</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.LoanStressedDSCR, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Loan @@ Maximum LTV</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.LoanMaxLTV, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Loan @@ Stressed LTV</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.LoanStressedLTV, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Stressed Constant</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.StressedConstant, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Stressed LTV</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.StressedLTV, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Debt Service at Stressed Constant</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.DebtServiceAtStressedConstant, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Final Loan Amount</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.FinalLoanAmount, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Actual Loan Constant</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.ActualLoanConstant, null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-5 control-label">Annual Debt Service(Actual Constant)</label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(m => m.AnnualDebtService, null, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div><!-- panel-body -->
+        </div>
+    </div>
+    <div class="col-sm-7">
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    <!-- <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="" data-original-title="Close Panel"><i class="fa fa-times"></i></a> -->
+                </div><!-- panel-btns -->
+                <h3 class="panel-title">Valuation Matrix</h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                <div class="table-responsive">
+                    <table class="table table-success mb30 table-bordered">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th class="text-center">Appraisal</th>
+                                <th class="text-center">Underwritten</th>
+                                <th class="text-center">Rating Agency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>NCF</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.NCFAppraisal, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.NCFUnderwritten, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.NCFRatingAgency, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>NOI</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.NOIAppraisal, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.NOIUnderwritten, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.NOIratingAgency, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>CAP Rate</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.CapRateAppraisal, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.CapRateUnderwritten, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.CapRateRatingAgency, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td>Value</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ValueAppraisal, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ValueUnderwritten, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ValueRatingAgency, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Value(PSF)</td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ValpsfAppraisal, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.Valpsfunderwritten, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.ValpsfRatingAgency, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td>Final Concluded Value</td>
+                                <td colspan="3">
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.FinalConcludedValue, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                            </tr>
+                            </tr>
+                            <tr>
+                                <td>LTV</td>
+                                <td colspan="3">
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.LTV, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                            </tr>
+                            </tr>
+                            <tr>
+                                <td>DSCR at Actual Constant</td>
+                                <td colspan="3">
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.DSCRAtActualConstant, null, new { @class = "form-control" })
+                                    </div>
+                                </td>
+                            </tr>
+                            </tr>
+                            <tr>
+                                <td>DSCR at Stressed Constant</td>
+                                <td colspan="3">
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(m => m.DSCRAtStressedConstant, null, new { @class = "form-control" })
+                                        @Html.HiddenFor(m => m.Id)
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div><!-- panel-body -->
+</div>
+
+<div class="panel panel-success-alt">
+    <div class="panel-heading">
+        <div class="panel-btns" style="display: none;">
+            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+        </div>
+        <h3 class="panel-title">Transaction Summary</h3>
+    </div>
+    <div class="panel-body" style="display: block;">
+        <div class="col-sm-12">
+            @*<textarea class="" cols="130" id="txtMarketDescription" name="txtMarketDescription" rows="5"></textarea>*@
+            @Html.TextAreaFor(m => m.TransactionSummary, new { cols = "130", rows = "5" })
+        </div>
+    </div>
+</div>
+<div class="panel panel-success-alt">
+    <div class="panel-heading">
+        <div class="panel-btns" style="display: none;">
+            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+        </div>
+        <h3 class="panel-title">Strengths & Weaknesses</h3>
+    </div>
+    <div class="panel-body" style="display: block;">
+        <div class="col-sm-12">
+            @*<textarea class="" cols="130" id="txtMarketDescription" name="txtMarketDescription" rows="5"></textarea>*@
+            @Html.TextAreaFor(m => m.StrenghtAndWeakness, new { cols = "130", rows = "5" })
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+﻿@using Kendo.Mvc.UI;
+
+@(Html.Kendo().Grid<BlockchainModels.Models.SupportedDocument>()
+                .Name("gvSupportDoc")
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.Id).Width(50).Title("Sr.No.");
+                    columns.Bound(c => c.DocumentName).Width(150).Title("Document Name");
+                    columns.Bound(c => c.Comments).Width(270).Title("Comments");
+                    columns.Bound(c => c.CreatedAt).Width(100).Format("{0: MM/dd/yyyy}").Title("Uploaded Date");
+        //columns.Bound(c => c.DocumentFile).Width(250).Title("Document File");
+
+        //columns.Bound(c => c.DocumentFile).Width(100).ClientTemplate("<a href='/Broker/SupportedDocument/Download/#= DocumentFile#'>Download</a>").Title("Document File");
+
+
+        columns.Template(@<text>@Html.ActionLink("Download", "Download", "BorrowerPropertyDetail", new { id = @item.DocumentFile, area = "Bank" })</text>)
+    .ClientTemplate(Html.ActionLink("Download", "Download", "BorrowerPropertyDetail", new { Id = "#= DocumentFile #", area = "Bank" }, null).ToString()).Width(100).Title("Document File");
+
+                    })
+                            .HtmlAttributes(new { style = "height: 450px;" })
+                            .Scrollable()
+                            .Sortable()
+                            .Resizable(resizable => resizable.Columns(true))
+                            .Reorderable(reorderable => reorderable.Columns(true))
+                            .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+                            .DataSource(dataSource => dataSource.Ajax()
+                            .Read(read => read.Action("getSupportedDocument", "BorrowerPropertyDetail").Data("gvSupportDoc_Data")).PageSize(12)
+                    ))
+<script>
+    function gvSupportDoc_Data() {
+        var url = window.location.href;
+        debugger;
+        var value = url.substring(url.lastIndexOf('/') + 1);
+        return {
+            LoanNo: value
+        };
+    }
+</script>

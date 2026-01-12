@@ -1,0 +1,382 @@
+﻿
+@{
+    ViewBag.Title = "DealsDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("DealsDetails", "DealsDetail", FormMethod.Post, new {Id = @ViewBag.LoanId, enctype = "multipart/form-data" }))
+{
+<div class="mainpanel">
+    <div class="pageheader">
+
+        <div class="pageicon pull-left">
+            <i class="fa fa-building-o"></i>
+        </div>
+        <div class="media-body">
+            <ul class="breadcrumb">
+                <li></li>
+            </ul>
+            <h4>DealsDetails</h4>
+        </div><br>
+    </div><br>
+    @if (ViewBag.result == "Record Saved Successfully!")
+    {
+        <div class="col-sm-7" style="margin-left:400px; color:green;">@ViewBag.result</div>
+    }
+    else if (ViewBag.result == "Record Saving Fails!")
+    {
+        <div class="col-sm-7" style="margin-left:400px; color:red;">@ViewBag.result</div>
+    }
+    <div class="contentpanel">
+
+        @Html.Partial("_PartialDealsDetails")
+    </div>
+</div>
+
+
+}
+
+<script>
+    function filterCity() {
+        return {
+            StateId: $("#StateId").val()
+        };
+    }
+</script>
+
+
+@*<script>
+        $(document).ready(function () {
+            CallPropertyInformationDetails();
+        });
+
+        function CallPropertyInformationDetails() {
+            debugger;
+            var url = window.location.href;
+            if (url != undefined) {
+                var id = url.substring(url.lastIndexOf('/') + 1);
+                if (isNaN(id) == false) {
+                    $.ajax({
+                        url: '@Url.Action("GetPropertyInformationDetails", "DealsDetail")',
+                        data: JSON.stringify({ 'id': id }),
+                        type: 'POST',
+                        async: true,
+                        dataType: 'json',
+                        contentType: 'application/json',
+                        success: function (result) {
+                            $('#txtPropertyname').val(result.PropertyName);
+                            var ddlPropertyType = $("#ddlPropertyType").data("kendoDropDownList");
+                            if (ddlPropertyType != undefined) {
+                                ddlPropertyType.value($.trim(result.PropertyTypeId));
+                            }
+                            $('#txtPropertySubType').val(result.PropertySubType);
+                            var ddlTenancyType = $("#ddlTenancyType").data("kendoDropDownList");
+                            if (ddlTenancyType != undefined) {
+                                ddlTenancyType.value($.trim(result.TenancyType));
+                            }
+                            $('#txtStreetAddress').val(result.StreetAddress);
+                            var ddlCountry = $("#ddlCountry").data("kendoDropDownList");
+                            if (ddlCountry != undefined) {
+                                ddlCountry.value($.trim(result.CountryId));
+                            }
+
+                            var ddlState = $("#ddlState").data("kendoDropDownList");
+                            if (ddlState != undefined) {
+                                ddlState.value($.trim(result.StateId));
+                            }
+                            var ddlCity = $("#ddlCity").data("kendoDropDownList");
+                            if (ddlCity != undefined) {
+                                ddlCity.value($.trim(result.CityId));
+                            }
+                            $('#txtZipCode').val(result.ZipCode);
+                            $('#txtYearBuilt').val(result.YearBuilt);
+                            $('#txtLastYearRenovated').val(result.YearLastRenovated);
+                            $('#txtNetRentableArea').val(result.NetRentableArea);
+                            $('#txtLandArea').val(result.LandArea);
+                            $('#txtNumberofbuildings').val(result.NumberOfBuildings);
+                            $('#txtNumberofStories').val(result.NumberOfStories);
+                            $('#txtNumberofElevators').val(result.NumberOfElevators);
+                            $('#txtActualTotalParkingSpaces').val(result.ActualTotalParkingSpaces);
+                            $('#txtPropertyManagement').val(result.PropertyManagement);
+                            $('#txtCurrentCashEquity').val(result.CurrentCashEquity);
+                            var ddlConstructionType = $("#ddlConstructionType").data("kendoDropDownList");
+                            if (ddlConstructionType != undefined) {
+                                ddlConstructionType.value($.trim(result.ConstructionTypeId));
+                            }
+                            var ddlOwnershipInterest = $("#ddlOwnershipInterest").data("kendoDropDownList");
+                            if (ddlOwnershipInterest != undefined) {
+                                ddlOwnershipInterest.value($.trim(result.OwnershipInterestId));
+                            }
+                            var ddlPurchasedDeveloped = $("#ddlPurchasedDeveloped").data("kendoDropDownList");
+                            if (ddlPurchasedDeveloped != undefined) {
+                                ddlPurchasedDeveloped.value($.trim(result.PurchasedDevelopedId));
+                            }
+                            var dtPurchaseDate = $("#dtPurchaseDate").data("kendoDatePicker");
+                            if (dtPurchaseDate != undefined) {
+                                dtPurchaseDate.value(result.PurchaseDate);
+                            }
+                            $('#txtPurchasePrice').val(result.PurchasePrice);
+                            var dtLandPurchaseDate = $("#dtLandPurchaseDate").data("kendoDatePicker");
+                            if (dtLandPurchaseDate != undefined)
+                            {
+                                dtLandPurchaseDate.value(result.LandPurchaseDate);
+                            }
+                            $('#txtLandPurchasePrice').val(result.LandPurchasePrice);
+                            var dtPropertyDevelopmentDate = $("#dtPropertyDevelopmentDate").data("kendoDatePicker");
+                            if (dtPropertyDevelopmentDate != undefined)
+                            {
+                                dtPropertyDevelopmentDate.value(result.PropertyDevelopmentDate);
+                            }
+                            $('#txtPropertyDevelopmentCost').val(result.PropertyDevelopmentCost);
+                            $('#txtConstructionRenovationCosts').val(result.ConstructionRenovationCosts);
+                            var ddlRailServed = $("#ddlRailServed").data("kendoDropDownList");
+                            if (ddlRailServed != undefined) {
+                                ddlRailServed.value($.trim(result.RailServedId));
+                            }
+                            $('#txtNoofloadingdockhigh').val(result.NumberOfLoadingDockHigh);
+                            $('#txtNoofloadingdockgreadlevel').val(result.NumberOfLoadingDockGradeLevel);
+                            $('#txtClearHeight').val(result.ClearHeight);
+                            $('#txtMarketIdentification').val(result.MarketIdentification);
+                            $('#txtSubMarketIdentification').val(result.SubmarketIdentification);
+                            $('#txtSource').val(result.Source);
+                            $('#txtMSA').val(result.MSA);
+                            $('#txtSubMarketVacancy').val(result.SubMarketVacancy);
+                            $('#txtSubjetVacancy').val(result.SubjectVacancy);
+                            $('#txtUnderwrittenVacancy').val(result.UnderwrittenVacancy);
+                            $('#txtAppraisalVacancy').val(result.AppraisalVacancy);
+                            $('#txtSubMarketRentalRate').val(result.SubmarketRentalRate);
+                            $('#txtSubjectRentalRate').val(result.SubjectRentalRate);
+                            $('#txtUnderwrittenRentalRate').val(result.UnderwrittenRentalRate);
+                            $('#txtAppraisalRentalRate').val(result.AppraisalRentalRate);
+                            $('#txtMarketDescription').val(result.MarketDescription);
+                            $('#txtBrokerCommentary').val(result.BrokerCommentary);
+
+                        },
+                        error: function (error) {
+                            alert('Request Status: ' + error.status);
+                        }
+                    });
+                }
+            }
+        }
+        function formatJSONDate(jsonDate) {
+            var value = new Date(jsonDate);
+            var dates = value.getMonth() + 1 + "/" + value.getDate() + "/" + value.getFullYear();
+            return dates;
+        }
+    </script>*@
+
+<script>
+    $(document).ready(function () {
+       
+        if ($("#IsBlockChainSaved").prop('checked') == true) {
+            //$("#BorrowerName").attr("disabled", "disabled");
+            //$("#TinSecurityNo").attr("disabled", "disabled");
+            //$("#BorrowerType").attr("disabled", "disabled");
+            $("#IsBlockChainSaved").attr("disabled", "disabled");
+            //$("#BorrowerName").attr("disabled", "disabled");
+            $(':input[type="submit"]').prop('disabled', true);
+            $("#LoanRequest").attr("disabled", "disabled");
+
+            $(':input[type="submit"]').prop('disabled', true);
+            $("input[type=text]").prop('disabled', true);
+            $("#PurposeId").data("kendoDropDownList").enable(false);
+            $("#PrepaymentPenaltyTypeId").data("kendoDropDownList").enable(false);
+            $("#RecourseId").data("kendoDropDownList").enable(false);
+            $("#LockBoxRequirementId").data("kendoDropDownList").enable(false);
+            $("#SplitLoanId").data("kendoDropDownList").enable(false);
+            $("#LoanTypeId").data("kendoDropDownList").enable(false);
+            $("#IndexTypeId").data("kendoDropDownList").enable(false);
+            $("#DebtYeildId").data("kendoDropDownList").enable(false);
+            $("#StateId").data("kendoDropDownList").enable(false);
+            $("#CityId").data("kendoDropDownList").enable(false);
+            $("#CityId").data("kendoDropDownList").enable(false);
+            $("#CityId").data("kendoDropDownList").enable(false);
+            $("#CityId").data("kendoDropDownList").enable(false);
+            $(".k-select").css("display", "none");
+            $("input").attr("disabled", "disabled");
+            $("textarea").attr("disabled", "disabled");
+            var loanr=$("#LoanRequest").val();
+            $("#LoanRequest").val(addCommas(loanr));
+            var loanrS = $("#LoanRequestSf").val();
+            $("#LoanRequestSf").val(addDecimalsWithComma(loanrS));
+
+            var ExistingDebt = $("#ExistingDebt").val();
+            $("#ExistingDebt").val(addCommas(ExistingDebt));
+            var NoOfPropertiesSecuringLoan = $("#NoOfPropertiesSecuringLoan").val();
+            $("#NoOfPropertiesSecuringLoan").val(addDecimalsWithComma(NoOfPropertiesSecuringLoan));
+
+
+            var BaseRate = $("#BaseRate").val();
+            $("#BaseRate").val(addDecimalsWithComma(BaseRate));
+            var QuotedSpread = $("#QuotedSpread").val();
+            $("#QuotedSpread").val(addDecimalsWithComma(QuotedSpread));
+
+
+            var TotalInterestRate = $("#TotalInterestRate").val();
+            $("#TotalInterestRate").val(addDecimalsWithComma(TotalInterestRate));
+            var MaximumLTV = $("#MaximumLTV").val();
+            $("#MaximumLTV").val(addDecimalsWithComma(MaximumLTV));
+
+
+
+            var MinDSCRWithActualLoanConstant = $("#MinDSCRWithActualLoanConstant").val();
+            $("#MinDSCRWithActualLoanConstant").val(addDecimalsWithComma(MinDSCRWithActualLoanConstant));
+
+            var MinDSCRWithStressedConstant = $("#MinDSCRWithStressedConstant").val();
+            $("#MinDSCRWithStressedConstant").val(addDecimalsWithComma(MinDSCRWithStressedConstant));
+
+
+            var MaximumStressedLTV = $("#MaximumStressedLTV").val();
+            $("#MaximumStressedLTV").val(addDecimalsWithComma(MaximumStressedLTV));
+
+
+            var LoanMinDSCR = $("#LoanMinDSCR").val();
+            $("#LoanMinDSCR").val(addCommas(LoanMinDSCR));
+
+            var LoanStressedDSCR = $("#LoanStressedDSCR").val();
+            $("#LoanStressedDSCR").val(addCommas(LoanStressedDSCR));
+
+            var LoanMaxLTV = $("#LoanMaxLTV").val();
+            $("#LoanMaxLTV").val(addCommas(LoanMaxLTV));
+
+            var LoanMinDSCR = $("#LoanMinDSCR").val();
+            $("#LoanMinDSCR").val(addCommas(LoanMinDSCR));
+
+            var StressedConstant = $("#StressedConstant").val();
+            $("#StressedConstant").val(addCommas(StressedConstant));
+
+            var LoanMinDSCR = $("#LoanMinDSCR").val();
+            $("#LoanMinDSCR").val(addCommas(LoanMinDSCR));
+
+
+            var StressedLTV = $("#StressedLTV").val();
+            $("#StressedLTV").val(addDecimalsWithComma(StressedLTV));
+
+            var LoanMinDSCR = $("#DebtServiceAtStressedConstant").val();
+            $("#DebtServiceAtStressedConstant").val(addCommas(LoanMinDSCR));
+
+
+            var FinalLoanAmount = $("#FinalLoanAmount").val();
+            $("#FinalLoanAmount").val(addCommas(FinalLoanAmount));
+
+
+            var ActualLoanConstant = $("#ActualLoanConstant").val();
+            $("#ActualLoanConstant").val(addCommas(ActualLoanConstant));
+
+
+            var AnnualDebtService = $("#AnnualDebtService").val();
+            $("#AnnualDebtService").val(addDecimalsWithComma(AnnualDebtService));
+
+            var NCFAppraisal = $("#NCFAppraisal").val();
+            $("#NCFAppraisal").val(addCommas(NCFAppraisal));
+
+            var NCFUnderwritten = $("#NCFUnderwritten").val();
+            $("#NCFUnderwritten").val(addCommas(NCFUnderwritten));
+
+
+            var NCFRatingAgency = $("#NCFRatingAgency").val();
+            $("#NCFRatingAgency").val(addCommas(NCFRatingAgency));
+
+
+            var NOIAppraisal = $("#NOIAppraisal").val();
+            $("#NOIAppraisal").val(addCommas(NOIAppraisal));
+
+
+            var NOIUnderwritten = $("#NOIUnderwritten").val();
+            $("#NOIUnderwritten").val(addCommas(NOIUnderwritten));
+
+            var NOIratingAgency = $("#NOIratingAgency").val();
+            $("#NOIratingAgency").val(addCommas(NOIratingAgency));
+
+
+
+            var CapRateAppraisal = $("#CapRateAppraisal").val();
+            $("#CapRateAppraisal").val(addDecimalsWithComma(CapRateAppraisal));
+
+
+            var CapRateUnderwritten = $("#CapRateUnderwritten").val();
+            $("#CapRateUnderwritten").val(addDecimalsWithComma(CapRateUnderwritten));
+
+            var CapRateRatingAgency = $("#CapRateRatingAgency").val();
+            $("#CapRateRatingAgency").val(addDecimalsWithComma(CapRateRatingAgency));
+
+
+
+
+            var ValueAppraisal = $("#ValueAppraisal").val();
+            $("#ValueAppraisal").val(addCommas(ValueAppraisal));
+
+
+            var ValueUnderwritten = $("#ValueUnderwritten").val();
+            $("#ValueUnderwritten").val(addCommas(ValueUnderwritten));
+
+            var ValueRatingAgency = $("#ValueRatingAgency").val();
+            $("#ValueRatingAgency").val(addCommas(ValueRatingAgency));
+
+
+            var ValpsfAppraisal = $("#ValpsfAppraisal").val();
+            $("#ValpsfAppraisal").val(addDecimalsWithComma(ValpsfAppraisal));
+
+
+            var Valpsfunderwritten = $("#Valpsfunderwritten").val();
+            $("#Valpsfunderwritten").val(addDecimalsWithComma(Valpsfunderwritten));
+
+            var ValpsfRatingAgency = $("#ValpsfRatingAgency").val();
+            $("#ValpsfRatingAgency").val(addDecimalsWithComma(ValpsfRatingAgency));
+
+
+            var FinalConcludedValue = $("#FinalConcludedValue").val();
+            $("#FinalConcludedValue").val(addCommas(FinalConcludedValue));
+
+
+
+
+
+            var LTV = $("#LTV").val();
+            $("#LTV").val(addDecimalsWithComma(LTV));
+
+
+            var LTV = $("#DSCRAtActualConstant").val();
+            $("#DSCRAtActualConstant").val(addDecimalsWithComma(DSCRAtActualConstant));
+
+
+            var DSCRAtStressedConstant = $("#DSCRAtStressedConstant").val();
+            $("#DSCRAtStressedConstant").val(addDecimalsWithComma(DSCRAtStressedConstant));
+
+
+            
+        }
+    });
+
+
+
+    function addDecimalsWithComma(nStr) {
+        nStr += '';
+        nStr = parseFloat(nStr).toFixed(2)
+        x = nStr.split('.');
+        x1 = x[0];
+        x2 = x.length > 1 ? '.' + x[1] : '';
+        var rgx = /(\d+)(\d{3})/;
+        while (rgx.test(x1)) {
+            x1 = x1.replace(rgx, '$1' + ',' + '$2');
+        }
+        return x1 + x2;
+    }
+    function addCommas(nStr) {
+        nStr += '';
+        x = nStr.split('.');
+        x1 = x[0];
+        x2 = x.length > 1 ? '.' + x[1] : '';
+        var rgx = /(\d+)(\d{3})/;
+        while (rgx.test(x1)) {
+            x1 = x1.replace(rgx, '$1' + ',' + '$2');
+        }
+        if ((x1 + x2) == NaN) {
+            return "";
+        }
+
+        return x1 + x2;
+    }
+
+</script>

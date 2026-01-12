@@ -1,0 +1,439 @@
+﻿<div class="panel panel-success-alt">
+    <div class="panel-heading">
+        <div class="panel-btns" style="display: none;">
+            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+        </div>
+        <h3 class="panel-title">Property Information</h3>
+    </div>
+    <div class="panel-body" style="display: block;">
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Property Name</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtPropertyname", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Net Rentable Area</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtNetRentableArea", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Purchase Date</label>
+            <div class="col-sm-2">
+                @(Html.Kendo().DatePicker()
+                                .Name("dtPurchaseDate")
+                                .HtmlAttributes(new { @class = "form-control", title = "datepicker" })
+                )
+            </div>
+            
+
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Property Type</label>
+            <div class="col-sm-2">
+                @(Html.Kendo().DropDownList()
+                                .Name("ddlPropertyType")
+                                .HtmlAttributes(new { @class = "form-control" })
+                                .OptionLabel("Select Property Type...")
+                                .DataTextField("OptionName")
+                                .DataValueField("Id")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetPropertyTypeList", "PropertyInformation");
+                                    });
+                                })
+                )
+            </div>
+            <label class="col-sm-2 control-label">Land Area (acres)</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtLandArea", null, new { @class = "form-control" })
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Purchase Price</label>
+                <div class="col-sm-2">
+                    @Html.TextBox("txtPurchasePrice", null, new { @class = "form-control" })
+                </div>
+            </div>
+            
+
+
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Property Sub Type</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtPropertySubType", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Number of Buildings</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtNumberofbuildings", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Land Purchase Date</label>
+            <div class="col-sm-2">
+                @(Html.Kendo().DatePicker()
+                                .Name("dtLandPurchaseDate")
+                                .HtmlAttributes(new { @class = "form-control", title = "datepicker" })
+                )
+            </div>
+
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Tenancy Type</label>
+            <div class="col-sm-2">
+                @(Html.Kendo().DropDownList()
+                                .Name("ddlTenancyType")
+                                .HtmlAttributes(new { @class = "form-control" })
+                                .OptionLabel("Select Tenancy Type...")
+                                .DataTextField("OptionName")
+                                .DataValueField("Id")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetTenancyTypeList", "PropertyInformation");
+                                    });
+                                })
+                )
+            </div>
+            <label class="col-sm-2 control-label">Number of Stories</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtNumberofStories", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Land Purchase Price</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtLandPurchasePrice", null, new { @class = "form-control" })
+            </div>
+
+
+        </div>
+        <div class="form-group">
+
+            <label class="col-sm-2 control-label">Street Address</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtStreetAddress", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Number of Elevators</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtNumberofElevators", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Property Developement Date</label>
+            <div class="col-sm-2">
+                @(Html.Kendo().DatePicker()
+                                .Name("dtPropertyDevelopmentDate")
+                                .HtmlAttributes(new { @class = "form-control", title = "datepicker" })
+                )
+            </div>
+           
+
+
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">City</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtCity", null, new { @class = "form-control" })
+
+                @*@(Html.Kendo().DropDownList()
+                        .Name("ddlCity")
+                        .HtmlAttributes(new { @class = "form-control" })
+                        .OptionLabel("Select city...")
+                        .DataTextField("Name")
+                        .DataValueField("Id")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetCityList", "PropertyInformation").Data("filterCity");
+                            })
+                            .ServerFiltering(true);
+                        })
+                        .Enable(false)
+                        .AutoBind(false)
+                        .CascadeFrom("ddlState"))*@
+            </div>
+            <label class="col-sm-2 control-label">Actual Total Parking Spaces</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtActualTotalParkingSpaces", null, new { @class = "form-control" })
+            </div>
+
+            <label class="col-sm-2 control-label">Property Development Cost</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtPropertyDevelopmentCost", null, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">County</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtCounty", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Property management</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtPropertyManagement", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Construction Renovation Costs</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtConstructionRenovationCosts", null, new { @class = "form-control" })
+            </div>
+           
+
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">State</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtState", null, new { @class = "form-control" })
+                @*@(Html.Kendo().DropDownList()
+                    .Name("ddlState")
+                    .HtmlAttributes(new { @class = "form-control" })
+                    .OptionLabel("Select state...")
+                    .DataTextField("Name")
+                    .DataValueField("Id")
+                    .DataSource(source =>
+                    {
+                        source.Read(read =>
+                        {
+                            read.Action("GetStateList", "PropertyInformation").Data("filterState");
+                        })
+                        .ServerFiltering(true);
+                    })
+                    .Enable(false)
+                    .AutoBind(false)
+                    .CascadeFrom("ddlCountry")
+        )*@
+            </div>
+            <label class="col-sm-2 control-label">Current Cash Equity</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtCurrentCashEquity", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Rail Served?</label>
+            <div class="col-sm-2">
+                @(Html.Kendo().DropDownList()
+                                .Name("ddlRailServed")
+                                .HtmlAttributes(new { @class = "form-control" })
+                                .OptionLabel("Select Option...")
+                                .DataTextField("OptionName")
+                                .DataValueField("Id")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetRailServedList", "PropertyInformation");
+                                    });
+                                })
+                )
+            </div>
+            
+
+
+        </div>
+        <div class="form-group">
+
+
+            @*<label class="col-sm-2 control-label">State</label>
+        <div class="col-sm-2">
+            @(Html.Kendo().DropDownList()
+                        .Name("ddlState")
+                        .HtmlAttributes(new { @class = "form-control" })
+                        .OptionLabel("Select state...")
+                        .DataTextField("Name")
+                        .DataValueField("Id")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetStateList", "PropertyInformation").Data("filterState");
+                            })
+                            .ServerFiltering(true);
+                        })
+                        .Enable(false)
+                        .AutoBind(false)
+                        .CascadeFrom("ddlCountry")
+            )
+        </div>*@
+            <label class="col-sm-2 control-label">Zip Code</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtZipCode", null, new { @class = "form-control" })
+            </div>
+
+            <label class="col-sm-2 control-label">Construction Type</label>
+            <div class="col-sm-2">
+
+                @(Html.Kendo().DropDownList()
+                                  .Name("ddlConstructionType")
+                                  .HtmlAttributes(new { @class = "form-control" })
+                                  .OptionLabel("Select Construction Type...")
+                                  .DataTextField("OptionName")
+                                  .DataValueField("Id")
+                                  .DataSource(source =>
+                                  {
+                                      source.Read(read =>
+                                      {
+                                          read.Action("GetConstructionTypeList", "PropertyInformation");
+                                      });
+                                  })
+                )
+            </div>
+            <label class="col-sm-2 control-label">No. Of Loading Dock High</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtNoofloadingdockhigh", null, new { @class = "form-control" })
+            </div>
+
+
+
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Year Built</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtYearBuilt", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Ownership Interest</label>
+            <div class="col-sm-2">
+                @(Html.Kendo().DropDownList()
+                                .Name("ddlOwnershipInterest")
+                                .HtmlAttributes(new { @class = "form-control" })
+                                .OptionLabel("Select Ownership Interest...")
+                                .DataTextField("OptionName")
+                                .DataValueField("Id")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetOwnershipInterestList", "PropertyInformation");
+                                    });
+                                })
+                )
+            </div>
+            <label class="col-sm-2 control-label">No. Of Loading Dock Grade Level</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtNoofloadingdockgreadlevel", null, new { @class = "form-control" })
+            </div>
+            
+
+
+
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Year Last Renovated</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtLastYearRenovated", null, new { @class = "form-control" })
+            </div>
+
+            <label class="col-sm-2 control-label">Purchased/Developed</label>
+            <div class="col-sm-2">
+                @(Html.Kendo().DropDownList()
+                                .Name("ddlPurchasedDeveloped")
+                                .HtmlAttributes(new { @class = "form-control" })
+                                .OptionLabel("Select Purchased/Developed...")
+                                .DataTextField("OptionName")
+                                .DataValueField("Id")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetPurchasedDevelopedList", "PropertyInformation");
+                                    });
+                                })
+                )
+            </div>
+
+            <label class="col-sm-2 control-label">Clear Hieght(in Feet)</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtClearHeight", null, new { @class = "form-control" })
+            </div>
+        </div>
+        
+    </div><!-- panel-body -->
+</div>
+<div class="panel panel-success-alt">
+    <div class="panel-heading">
+        <div class="panel-btns" style="display: none;">
+            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+        </div>
+        <h3 class="panel-title">Market Summary</h3>
+    </div>
+    <div class="panel-body" style="display: block;">
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Market Identification</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtMarketIdentification", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Sub-Market Vacancy</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtSubMarketVacancy", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Sub-Market Rental Rate(PSF)</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtSubMarketRentalRate", null, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Sub-Market Identification</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtSubMarketIdentification", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Subject Vacancy</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtSubjetVacancy", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Subject rental Rate(PSF)</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtSubjectRentalRate", null, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Source</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtSource", null, new { @class = "form-control" })
+
+            </div>
+            <label class="col-sm-2 control-label">Underwritten Vacancy</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtUnderwrittenVacancy", null, new { @class = "form-control" })
+
+            </div>
+            <label class="col-sm-2 control-label">Underwritten Rental Rate(PSF)</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtUnderwrittenRentalRate", null, new { @class = "form-control" })
+
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">MSA</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtMSA", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Appraisal Vacancy</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtAppraisalVacancy", null, new { @class = "form-control" })
+            </div>
+            <label class="col-sm-2 control-label">Appraisal Rental Rate(PSF)</label>
+            <div class="col-sm-2">
+                @Html.TextBox("txtAppraisalRentalRate", null, new { @class = "form-control" })
+            </div>
+        </div>
+    </div>
+</div>
+<div class="panel panel-success-alt">
+    <div class="panel-heading">
+        <div class="panel-btns" style="display: none;">
+            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+        </div>
+        <h3 class="panel-title">Market Description</h3>
+    </div>
+    <div class="panel-body" style="display: block;">
+        <div class="col-sm-12">
+            @Html.TextArea("txtMarketDescription", new { @class = "", @cols = 130, @rows = 5 })
+        </div>
+    </div>
+</div>
+<div class="panel panel-success-alt">
+    <div class="panel-heading">
+        <div class="panel-btns" style="display: none;">
+            <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+        </div>
+        <h3 class="panel-title">Broker Commentary</h3>
+    </div>
+    <div class="panel-body" style="display: block;">
+        <div class="form-group">
+            <div class="col-sm-12">
+                @Html.TextArea("txtBrokerCommentary", new { @class = "", @cols = 130, @rows = 5 })
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,179 @@
+﻿@using BlockchainModels.Models
+@model ManageLoanModel
+@{
+    ViewBag.Title = "BorrowerPropertyDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .hide {
+        visibility: hidden;
+    }
+</style>
+
+@*@using (Html.BeginForm("BorrowerPropertyDetails", "BorrowerPropertyDetail", FormMethod.Post))
+{*@
+    <div class="mainpanel">
+        <div class="pageheader">
+            <div class="media">
+                <div class="pageicon pull-left">
+                    <i class="fa fa-search"></i>
+                </div>
+                <div class="media-body">
+                    <ul class="breadcrumb">
+                        <li></li>
+                    </ul>
+                    <h4>
+                        New Loan Application
+                    </h4>
+
+                </div><br>
+            </div>
+        </div>
+   
+        <div class="contentpanel">
+            <div class="media-options">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label">
+                        Loan Amount Requested
+                    </label>
+                    <div class="col-sm-4">
+                        @ViewBag.LoanRequestedAmount
+
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="pull-right">
+                            @*@Html.CheckBoxFor(Model => Model.borrowerInfo.IsBlockChainSaved, new { @class = "hide" }) <span id="chklbl" class="hide">Save in BlockChain</span>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-success-alt">
+                <div class="panel-heading">
+                    <div class="panel-btns" style="display: none;">
+                        <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                    </div>
+                    <h3 class="panel-title">
+                        Borrower Information
+                    </h3>
+                </div>
+                <div class="panel-body" style="display: block;">
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Borrower’s Name
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.BorrowerName, null, new { @class = "form-control" })
+
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Borrower’s TIN/
+                            Social Security Number
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.TinSecurityNo, null, new { @class = "form-control" })
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Borrower Type
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.BorrowerType, null, new { @class = "form-control" })
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Borrower’s Address
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.BorrowersAddress, null, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="panel panel-success-alt">
+                <div class="panel-heading">
+                    <div class="panel-btns" style="display: none;">
+                        <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                    </div>
+                    <h3 class="panel-title">
+                        Property Information
+                    </h3>
+                </div>
+                <div class="panel-body" style="display: block;">
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Property Name
+
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.PropertyName, null, new { @class = "form-control" })
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            City
+
+
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.City, null, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            State
+
+
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.State, null, new { @class = "form-control" })
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Zip Code
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.ZipCode, null, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">
+                            Year Built
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.YearBuilt, null, new { @class = "form-control" })
+                        </div>
+                        <label class="col-sm-3 control-label">
+                            Land Area (Sq. Ft.)
+                        </label>
+                        <div class="col-sm-3">
+                            @Html.DisplayFor(model => model.borrowerInfo.LandArea, null, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-success-alt">
+                <div class="panel-heading">
+                    <div class="panel-btns" style="display: none;">
+                        <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+                    </div>
+                    <h3 class="panel-title">
+                        Supported Document
+                    </h3>
+                </div>
+                <div class="panel-body" style="display: block;">
+                    <div class="form-group">
+                        @{ Html.RenderPartial("_SupportedDoc"); }
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+@*}*@
+

@@ -1,0 +1,173 @@
+﻿@using BlockchainModels.Models
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Blockchain Underwriting</title>
+    <script src="~/Scripts/js/jquery-1.11.1.min.js"></script>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/kendo/kendo.common.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/kendo.dataviz.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/kendo.default.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/kendo.rtl.min.css" rel="stylesheet" />
+    <script src="~/Scripts/kendo/kendo.all.min.js"></script>
+    <script src="~/Scripts/kendo/kendo.aspnetmvc.min.js"></script>
+    <link href="~/Content/Themes/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/Themes/assets/css/font/flaticon.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/Themes/assets/css/icons.css" rel="stylesheet" type="text/css" />
+
+
+
+
+    <link href="~/Content/css/morris.css" rel="stylesheet">
+    <link href="~/Content/css/select2.css" rel="stylesheet" />
+    @Styles.Render("~/Content/kendo/css")
+    <style>
+        body {
+            padding-top: 0px;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="headerwrapper">
+            <div class="header-left">
+                <a href="index-2.html" class="logo">
+                    <img src="~/Content/images/logo-c.png" alt="" />
+                </a>
+                <div class="pull-right">
+                    <a href="#" class="menu-collapse">
+                        <i class="fa fa-bars"></i>
+                    </a>
+                </div>
+            </div><!-- header-left -->
+
+            <div class="header-right">
+
+                <div class="pull-right">
+                    <div class="btn-group btn-group-option">
+                        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"></button>
+                        <ul class="dropdown-menu pull-right" role="menu">
+                            @*<li><a href="#"><i class="glyphicon glyphicon-user"></i> My Profile</a></li>*@
+                            @*<li><a href="#"><i class="glyphicon glyphicon-star"></i> Activity Log</a></li>
+                                <li><a href="#"><i class="glyphicon glyphicon-cog"></i> Account Settings</a></li>
+                                <li><a href="#"><i class="glyphicon glyphicon-question-sign"></i> Help</a></li>*@
+                            @*<li class="divider"></li>*@
+
+                            <li>
+                                <a href="@Url.Action("Logout","Account",new { area = "" })">
+                                    <i class="glyphicon glyphicon-log-out"></i> Log Out
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div><!-- pull-right -->
+            </div><!-- header-right -->
+        </div><!-- headerwrapper -->
+    </header>
+    <section>
+        <div class="mainwrapper">
+            <div class="leftpanel">
+                <div class="media profile-left">
+                    <a class="pull-left profile-thumb" href="#">
+                        <img class="img-circle" src="~/Content/images/u.png" alt="">
+                    </a>
+                    <div class="media-body">
+                        @if (Session["UserInformation"] != null)
+                        {
+                            UserInformation user = (UserInformation)Session["UserInformation"];
+
+                            <h4 class="media-heading">@user.UserName</h4>
+                            <small class="text-muted">@user.Email</small>
+                        }
+
+
+                    </div>
+                </div><!-- media -->
+
+                <h5 class="leftpanel-title">Navigation</h5>
+
+                @if (Session["UserInformation"] != null)
+                {
+                    UserInformation uinfo = (UserInformation)Session["UserInformation"];
+                    if (uinfo.UserType == 0)
+                    {
+                        @Html.Partial("_BrokerNavigation");
+                        <!--Change this css for bank vs broker-->
+
+                        <link href="~/Content/css/style.default.css" rel="stylesheet">
+                    }
+                    else
+                    {
+                        <link href="~/Content/css/style.bank.css" rel="stylesheet">
+                        @Html.Partial("_BankerNavigation");
+                        }
+                }
+
+
+
+            </div>
+            @RenderBody();
+        </div><!-- mainwrapper -->
+    </section>
+    @*@Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/kendo")
+        @Scripts.Render("~/bundles/bootstrap")*@
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Scripts/js/bootstrap.min.js"></script>
+    <script src="~/Scripts/js/modernizr.min.js"></script>
+    <script src="~/Scripts/js/pace.min.js"></script>
+    <script src="~/Scripts/js/retina.min.js"></script>
+    <script src="~/Scripts/js/jquery.cookies.js"></script>
+
+    <script src="~/Scripts/js/flot/jquery.flot.min.js"></script>
+    <script src="~/Scripts/js/flot/jquery.flot.resize.min.js"></script>
+    <script src="~/Scripts/js/flot/jquery.flot.spline.min.js"></script>
+    <script src="~/Scripts/js/jquery.sparkline.min.js"></script>
+    <script src="~/Scripts/js/morris.min.js"></script>
+    <script src="~/Scripts/js/raphael-2.1.0.min.js"></script>
+    <script src="~/Scripts/js/bootstrap-wizard.min.js"></script>
+    <script src="~/Scripts/js/select2.min.js"></script>
+
+    <script src="~/Scripts/js/custom.js"></script>
+
+
+
+
+    <script>
+        // A $( document ).ready() block.
+        $(document).ready(function () {
+           var title = "@ViewBag.Title";
+        $("#" + title).addClass("active");
+        if ($("#SearchByPropertys").hasClass("active") == true || $("#SearchByBorrowers").hasClass("active") == true) {
+            $("#Search").addClass("active");
+        }
+        if ($("#BorrowerInformations").hasClass("active") == true || $("#PropertyInformations").hasClass("active") == true || $("#SupportedDocuments").hasClass("active") == true || $("#DealsDetails").hasClass("active") == true || $("#Underwritings").hasClass("active") == true || $("#UWIncome").hasClass("active") == true || $("#RentRolls").hasClass("active") == true || $("#ExpenseReimbs").hasClass("active") == true || $("#Logs").hasClass("active") == true) {
+            $(".Information").addClass("active");
+        }
+        if ($("#UserInformations").hasClass("active") == true || $("#Role").hasClass("active") == true) {
+            $(".Users").addClass("active");
+        }
+        });
+
+
+
+
+    </script>
+
+</body>
+
+<!-- Mirrored from themetrace.com/demo/chain/ by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Jan 2018 13:05:22 GMT -->
+</html>

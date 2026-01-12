@@ -1,0 +1,37 @@
+﻿@using Kendo.Mvc.UI;
+
+@(Html.Kendo().Grid<BlockchainModels.Models.BorrowerInfo>()
+        .Name("gvBorrowerInfo")
+        .Columns(columns =>
+        {
+            columns.Bound(c => c.Id).Visible(false);
+            columns.Bound(c => c.BorrowerName).Width(140);
+            columns.Bound(c => c.TinSecurityNo).Width(100);
+            columns.Bound(c => c.BorrowerType).Width(200);
+            columns.Bound(c => c.TransactionHash);
+            columns.Bound(c => c.BlockHash);
+        })
+        .HtmlAttributes(new { style = "height: 385px;" })
+        .Scrollable()
+        .Sortable()
+        .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+        .DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("getBorrowerInfo", "SearchByProperty")
+                                                   .Data("filterBorrowerData")).PageSize(10)
+        )
+)
+
+<script type="text/javascript">
+    function filterBorrowerData() {
+        return {
+            borrowerName: $("#txtBorrowerName").val(),
+            tinORSSN: $("#txtTinORSSN").val(),
+            borrowerAddress: $("#txtBorrowerAddress").val()
+        };
+    }
+    $(document).ready(function () {
+        $('#btnSearch').on('click', function () {
+            debugger;
+            $('#gvBorrowerInfo').data('kendoGrid').dataSource.read();
+        });
+    }); 
+</script>

@@ -1,0 +1,196 @@
+﻿@using Kendo.Mvc.UI;
+@{
+    ViewBag.Title = "SearchByPropertys";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="mainpanel">
+    <div class="pageheader">
+        <div class="media">
+            <div class="pageicon pull-left">
+                <i class="fa fa-search"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>Search By Property</h4>
+
+            </div><br>
+        </div>
+    </div>
+    <div class="contentpanel">
+        <div class="media-options">
+
+            <div class="pull-right">
+
+                @*<button class="btn btn-primary">Update</button>*@
+            </div>
+        </div>
+
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                </div>
+                <h3 class="panel-title">Property  Information</h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Property Name</label>
+                    <div class="col-sm-2">
+                        <input type="text" placeholder="" id="txtPropertyName" class="form-control">
+                    </div>
+                    <label class="col-sm-2 control-label">Address</label>
+                    <div class="col-sm-2">
+                        <input type="text" placeholder="" id="txtAddress" class="form-control">
+                    </div>
+                    <label class="col-sm-2 control-label">City</label>
+                    <div class="col-sm-2">
+                        @(Html.Kendo().DropDownList()
+.Name("ddlCity")
+.HtmlAttributes(new { @class = "form-control" })
+.OptionLabel("Select city...")
+.DataTextField("Name")
+.DataValueField("Id")
+.DataSource(source =>
+{
+  source.Read(read =>
+  {
+      read.Action("GetCityList", "SearchByProperty").Data("filterCity");
+  })
+  .ServerFiltering(true);
+})
+.Enable(false)
+.AutoBind(false)
+.CascadeFrom("ddlState"))
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">State</label>
+                    <div class="col-sm-2">
+                        @(Html.Kendo().DropDownList()
+.Name("ddlState")
+.HtmlAttributes(new { @class = "form-control" })
+.OptionLabel("Select state...")
+.DataTextField("Name")
+.DataValueField("Id")
+.DataSource(source =>
+{
+source.Read(read =>
+    {
+read.Action("GetStateList", "SearchByProperty").Data("filterState");
+})
+    .ServerFiltering(true);
+})
+.Enable(false)
+.AutoBind(false)
+.CascadeFrom("ddlCountry")
+                        )
+                    </div>
+                    <label class="col-sm-2 control-label">Country</label>
+                    <div class="col-sm-2">
+                        @(Html.Kendo().DropDownList()
+.Name("ddlCountry")
+.HtmlAttributes(new { @class = "form-control" })
+.OptionLabel("Select country...")
+.DataTextField("Name")
+.DataValueField("Id")
+.DataSource(source =>
+{
+source.Read(read =>
+{
+ read.Action("GetCountryList", "SearchByProperty");
+});
+})
+                        )
+                    </div>
+                    <label class="col-sm-2 control-label">
+                        Year Built
+                    </label>
+                    <div class="col-sm-1">
+                        <input type="text" placeholder="From" id="txtFromYearBuilt" class="form-control">
+
+                    </div>
+                    <div class="col-sm-1">
+
+                        <input type="text" placeholder="to" id="txtToYearBuilt" class="form-control">
+                    </div>
+
+
+                </div>
+                <div class="form-group">
+
+                    
+                    <label class="col-sm-2 control-label">Property Type</label>
+                    <div class="col-sm-2">
+                        <select class="js-example-basic-single" id="ddlPropertyType" name="ddlPropertyType">
+                            <option value="">Select PropertyType</option>
+                            <option value="AL">Office</option>
+                            <option value="WY">Wyoming</option>
+                        </select>
+                    </div>
+                    <label class="col-sm-2 control-label">Size</label>
+                    <div class="col-sm-1">
+                        <input type="text" id="txtSizeFrom" placeholder="From" class="form-control">
+                       
+                    </div>
+                    <div class="col-sm-1">
+                       
+                        <input type="text" id="txtSizeTo" placeholder="to" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <label class="col-sm-2 control-label">
+                        Added in Inventory
+                    </label>
+                    <div class="col-sm-1">
+                        <input type="text" id="txtAddedInInvFrom" placeholder="From" class="form-control">
+                        
+                    </div>
+                    <div class="col-sm-1">
+                        
+                        <input type="text" id="txtAddedInInvTo" placeholder="to" class="form-control">
+                    </div>
+
+                    @*<div class="col-sm-2">
+                        <button class="btn btn-default btn-sm" type="button"><i class="fa fa-trash-o mr5"></i> Delete</button>
+                    </div>*@
+
+                </div>
+                <div class="form-group text-center">
+                    <button class="btn btn-default" id="btnSearch" type="button"><i class="glyphicon glyphicon-search"></i>Search</button>
+                </div>
+            </div><!-- panel-body -->
+        </div>
+
+
+        <div class="panel panel-success-alt">
+            <div class="panel-heading">
+                <div class="panel-btns" style="display: none;">
+                    <a href="#" class="panel-minimize tooltips" data-toggle="tooltip" title="" data-original-title="Minimize Panel"><i class="fa fa-minus"></i></a>
+
+                </div>
+                <h3 class="panel-title">Property List</h3>
+            </div>
+            <div class="panel-body" style="display: block;">
+                @Html.Partial("_Property")
+            </div><!-- panel-body -->
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function filterState() {
+        return {
+            ddlCountry: $("#ddlCountry").val()
+        };
+    }
+    function filterCity() {
+        return {
+            ddlState: $("#ddlState").val()
+        };
+    }
+</script>

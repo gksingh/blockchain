@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "Blockchains";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm("getPropertyInformation", "Blockchain", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="mainpanel">
+        <div class="pageheader">
+             
+                <div class="pageicon pull-left">
+                    <i class="fa fa-home"></i>
+                </div>
+                <div class="media-body">
+                    <ul class="breadcrumb">
+                        <h4> Dashboard</h4>
+                    </ul>
+                   
+
+                </div>
+            </div><br>
+                <div class="contentpanel">
+                    <div class="media-options">
+
+                        <div class="pull-right">
+                            @Html.CheckBox("chkPublish")
+                            <button class="btn btn-primary">Update</button>
+                        </div>
+                    </div>
+                    @Html.Partial("_PartialPropertyinfo")
+                </div>
+          
+        </div>
+   
+}
+
+

@@ -1,0 +1,120 @@
+﻿@*@model BlockchainModels.Models.BlockchainLog*@
+@model BlockchainModels.MultiChain.Response.BlockResponse
+@{
+    ViewBag.Title = "Logs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="mainpanel">
+    <div class="pageheader">
+
+        <div class="pageicon pull-left">
+            <i class="fa fa-building-o"></i>
+        </div>
+        <div class="media-body">
+            <ul class="breadcrumb">
+                <li></li>
+            </ul>
+            <h4>Logs </h4>
+
+        </div>
+    </div>
+    <br>
+    <div class="contentpanel">
+        
+            <div class="row">
+                <div class=" col-md-12">
+                    @*@Html.Partial("Parts/_ExplorerMenu")*@
+                    <h3>Block #@Model.Height</h3>
+                    <div class="row">
+                        <div class="col col-md-8">
+                                <table class="table table-success mb30 table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2">Summary</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Transactions</td>
+                                            <td>@Model.Tx.Count()</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Transactions</td>
+                                            <td>@Model.FirstTxId</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Height</td>
+                                            <td>@Model.Height</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Timestamp</td>
+                                            <td>@Model.DateAndTime @*@BlockChainHelper.UnixTimeStampToDateTime(Model.Time).ToString("ddd, dd MMMM yyyy, HH:mm:ss") GMT*@</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Difficulty</td>
+                                            <td>@Model.Difficulty</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Bits</td>
+                                            <td>@Model.Bits</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Size</td>
+                                            <td>@Model.Size</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Nonse</td>
+                                            <td>@Model.Nonce</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Miner</td>
+                                            <td>@Model.Miner</td>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="2">Hashes</th>
+                                        </tr>
+                                        <tr>
+                                            <td>Hash</td>
+                                            <td>@Model.Hash</td>
+                                        </tr>
+                                        @if (!string.IsNullOrEmpty(Model.PreviousBlockHash))
+    {
+                                    <tr>
+                                        <td>Previous Block</td>
+                                        <td>@Html.ActionLink(Model.PreviousBlockHash, "Block", new { id = Model.PreviousBlockHash })</td>
+                                    </tr>
+}
+                                        @if (!string.IsNullOrEmpty(Model.NextBlockHash))
+    {
+                                    <tr>
+                                        <td>Next Block</td>
+                                        <td>@Html.ActionLink(Model.NextBlockHash, "Block", new { id = Model.NextBlockHash })</td>
+                                    </tr>
+}
+                                        <tr>
+                                            <td>Merkle Root</td>
+                                            <td>@Model.MerkleRoot</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Actual Data</td>
+                                            <td>@Model.ActualData</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        @*<div class="col col-md-7">
+                                <div class="table table-responsive">
+                                    <table class="table table-condensed ">
+
+                                    </table>
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+
+

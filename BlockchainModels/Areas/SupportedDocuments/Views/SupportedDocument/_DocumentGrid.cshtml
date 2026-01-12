@@ -1,0 +1,118 @@
+﻿@using Kendo.Mvc.UI;
+@*@(Html.Kendo().Grid<BlockchainModels.Models.SupportedDocument>()
+        .Name("GridDocument")
+        .Columns(columns =>
+        {
+        columns.Bound(c => c.Id).Visible(false);
+        columns.Bound(c => c.DocumentName);
+        columns.Bound(c => c.Comments);
+        columns.Bound(c => c.UploadedBy);
+
+        columns.Bound(c => c.DocumentFile).ClientTemplate("<input name='myFile' type='file' height='62' width='62'/>");
+        // "<input name='myFile' type='file' height='62' width='62'/>");
+
+            @*columns.Bound(c => c.DocumentFile).Template(@<Text> #= FileAttach # </Text>);
+                columns.Template(@<Text></Text>).ClientTemplate("UploadDoc").Width(200).Title("File Attatch");
+
+
+            //columns.Bound(c => c.DocumentFile).EditorTemplateName("UploadDoc").Title("Document");
+            columns.Bound(c => c.UploadedDate).EditorTemplateName("Date").Format("{0:MM/dd/yy}").Width(120);
+            columns.Command(command => { command.Edit(); }).Width(100);
+            columns.Command(command => { command.Destroy(); }).Width(105);
+        })
+        .ToolBar(toolbar =>
+       {
+        //    toolbar.Create();
+        //    //  toolbar.Save();
+        })
+        //.Editable(editable => editable.Mode(GridEditMode.InLine))
+        .Pageable()
+        .Sortable()
+        .Scrollable()
+        //.Events(e => e.Edit("onEdit"))
+        .HtmlAttributes(new { style = "height:450px;" })
+        .DataSource(dataSource => dataSource
+            .Ajax()
+            .PageSize(20)
+            .Events(events => events.Error("error_handler"))
+            .Model(model => model.Id(p => p.Id))
+            .Read(read => read.Action("EditingPopup_Read", "SupportedDocument"))
+
+        .Create(create => create.Action("Editing_Create", "SupportedDocument"))
+        .Update(update => update.Action("Editing_Update", "SupportedDocument"))
+        .Destroy(destroy => destroy.Action("Editing_Destroy", "SupportedDocument"))
+        )
+    )*@
+@(Html.Kendo().Grid<BlockchainModels.Models.SupportedDocument>()
+            .Name("GridDocument")
+            .Events(x => x.DataBound("expgrid_onDataBound"))
+            .Columns(columns =>
+            {
+            columns.Bound(c => c.DocumentName).Width(250);
+            columns.Bound(c => c.Comments).Width(450);
+            //  columns.Bound(c => c.TransactionHash).Width(200);
+            columns.Bound(c => c.DocumentFile).Width(200).ClientTemplate("<a href='/SupportedDocuments/SupportedDocument/Download/#= DocumentFile#'>Download</a>");
+
+            //   columns.Bound(c => c.UploadedDate).EditorTemplateName("Date").Format("{0:MM/dd/yy}").Width(120);
+
+            columns.Template(@<text>
+                @Html.ActionLink("Delete", "SupportedDocuments", "SupportedDocument", new { id = @item.Id })
+            </text>)
+.ClientTemplate("<a class='del' href='/SupportedDocuments/SupportedDocument/SupportedDocumentsDelete/#= Id#' onclick='deleteConfirmation(event)'>Delete</a>")
+        .Title("Delete");
+
+                        })
+                        .HtmlAttributes(new { style = "height: 385px;" })
+                .Scrollable()
+                .Sortable()
+                .Filterable()
+                .Resizable(resizable => resizable.Columns(true))
+                .Reorderable(reorderable => reorderable.Columns(true))
+                .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .Read(read => read.Action("EditingPopup_Read", "SupportedDocument", new { name = "test" }))
+                            .PageSize(20)
+                        )
+)
+
+<script>
+
+    function expgrid_onDataBound(arg) {
+        $(".del").click(function () {
+            return false;
+        }); 
+    }
+
+
+    function deleteConfirmation(event) {
+        debugger;
+        alert("hi");
+        if ($("#IsBlockChainSaved").prop('checked') == true) {
+            event.preventDefault();
+            return false;
+        }
+        var r = confirm("Do you want to delete Supported file!");
+        if (r == true) {
+            //do nothing
+        } else {
+            event.preventDefault();
+        }
+    }
+
+    $(document).ready(function () {
+        if ($("#IsBlockChainSaved").prop('checked') == true) {
+            $("#FileNo").attr("disabled", "disabled");
+            $("#DocumentName").attr("disabled", "disabled");
+            $("#Comments").attr("disabled", "disabled");           
+            $("#IsBlockChainSaved").attr("disabled", "disabled");
+            $("#fileUpload").attr("disabled", "disabled");
+            
+            $("a.del").attr("disabled", "disabled");
+            $('a.del').click(function () { return false; });
+            $(':input[type="submit"]').prop('disabled', true);
+
+        }
+    });
+
+</script>

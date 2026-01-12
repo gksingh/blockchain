@@ -1,0 +1,42 @@
+﻿@using Kendo.Mvc.UI;
+
+@(Html.Kendo().Grid<BlockchainModels.Models.BorrowerInfoAndBrokerEmail>()
+            .Name("gvBorrowerList")
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.Id).Width(40).Title("Id");
+                columns.Bound(c => c.CreatedAt).Width(110).Format("{0: MM/dd/yyyy}").Title("Application Date");
+                columns.Bound(c => c.BorrowerName).Width(120).Title("Borrower Name");
+                columns.Bound(c => c.PropertyName).Width(120).Title("Property Name");
+    //columns.Bound(c => c.PropertyType).Width(100).Title("Property Type");
+    columns.Bound(c => c.LoanAmountRequested).Width(180).Title("Loan Amount Requested").Format("{0:n0}");
+                columns.Bound(c => c.LoanAmountOffered).Width(150).Title("Loan Amount Offered").Format("{0:n0}");
+                columns.Bound(c => c.Status).Width(80).Title("Status");
+
+                columns.Template(@<text><a href='mailto:"+#= EmailId#+"?subject=LoanStatus'>Contact Broker</a></text>)
+                        .ClientTemplate("<a href='mailto:#= EmailId#?subject=LoanStatus'>Contact Broker</a>").Title("Contact Broker").Width(150);
+
+                        columns.Template(@<text>@Html.ActionLink("Edit", "BorrowerPropertyDetail", "BorrowerPropertyDetails", new { id = @item.Id, area = "Bank" })</text>)
+                                        .ClientTemplate(Html.ActionLink("View Property Details", "BorrowerPropertyDetails", "BorrowerPropertyDetail", new { Id = "#= Id #" }, null).ToString()).Width(100).Title("");
+
+                                columns.Template(@<text>@Html.ActionLink("Underwrite Property", "PropertyInformations", "PropertyInformation", new { id = @item.Id, area = "PropertyInformation" })</text>)
+                                                .ClientTemplate(Html.ActionLink("Underwrite Property", "PropertyInformations", "PropertyInformation", new { Id = "#= Id #", area = "PropertyInformation" }, null).ToString()).Width(100).Title("Action");
+
+                                        columns.Template(@<text>@Html.ActionLink("Reject", "UpdateRejects", "ManageLoanApplication", new { id = @item.Id, area = "Bank" })</text>)
+                                                        .ClientTemplate(Html.ActionLink("Reject", "UpdateRejects", "ManageLoanApplication", new { Id = "#= Id #", area = "Bank" }, null).ToString()).Width(100).Title("Reject");
+
+                                                columns.Template(@<text>@Html.ActionLink("Offer Loan", "UpdateAccepts", "ManageLoanApplication", new { id = @item.Id, area = "Bank" })</text>)
+                                                                .ClientTemplate(Html.ActionLink("Offer Loan", "UpdateAccepts", "ManageLoanApplication", new { Id = "#= Id #", area = "Bank" }, null).ToString()).Width(100).Title("Offer Loan");
+
+
+                                                    })
+                                                    .HtmlAttributes(new { style = "height: 450px;" })
+                                                    .Scrollable()
+                                                    .Sortable()
+                                                    .Resizable(resizable => resizable.Columns(true))
+                                                    .Reorderable(reorderable => reorderable.Columns(true))
+                                                    .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+                                                    .DataSource(dataSource => dataSource.Ajax()
+                                                    .Model(model => model.Id(p => p.Id))
+                                                    .Read(read => read.Action("getBorrowerList", "ManageLoanApplication")).PageSize(12)
+                                            ))

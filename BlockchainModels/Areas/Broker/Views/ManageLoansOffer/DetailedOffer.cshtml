@@ -1,0 +1,78 @@
+﻿@{
+    ViewBag.Title = "DetailedOffer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="mainpanel">
+    <div class="pageheader">
+        <div class="media">
+            <div class="pageicon pull-left">
+                <i class="fa fa-search"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li></li>
+                </ul>
+                <h4>
+                    Manage Loan Applications - Deatiled Offer
+                </h4>
+
+            </div><br>
+        </div>
+    </div>
+
+
+
+                @Html.Partial("_DispManageLoanOffer")
+
+
+
+
+</div>
+
+
+<script>
+
+
+
+
+    $(document).ready(function () {
+        $('.AddDecimalsComma').each(function (i, obj) {
+            var b = $('.AddDecimalsComma')[i].textContent;
+            $('.AddDecimalsComma')[i].innerHTML = addDecimalsWithComma(b);
+        });
+        $('.comma').each(function (i, obj) {
+            var c = $('.comma')[i].textContent;
+            $('.comma')[i].innerHTML = addCommas(c);
+        });
+    });
+    function addCommas(nStr) {
+        nStr += '';
+        x = nStr.split('.');
+        x1 = x[0];
+        x2 = x.length > 1 ? '.' + x[1] : '';
+        var rgx = /(\d+)(\d{3})/;
+        while (rgx.test(x1)) {
+            x1 = x1.replace(rgx, '$1' + ',' + '$2');
+        }
+        return x1 + x2;
+    }
+
+  
+
+
+    function addDecimalsWithComma(nStr) {
+        nStr += '';
+        nStr = parseFloat(nStr).toFixed(2)
+        x = nStr.split('.');
+        x1 = x[0];
+        x2 = x.length > 1 ? '.' + x[1] : '';
+        var rgx = /(\d+)(\d{3})/;
+        while (rgx.test(x1)) {
+            x1 = x1.replace(rgx, '$1' + ',' + '$2');
+        }
+        return x1 + x2;
+    }
+</script>

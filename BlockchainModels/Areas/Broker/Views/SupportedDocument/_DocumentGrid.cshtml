@@ -1,0 +1,78 @@
+﻿<style>
+
+    .del {
+        visibility: hidden;
+    }
+</style>
+
+@using Kendo.Mvc.UI;
+
+@(Html.Kendo().Grid<BlockchainModels.Models.SupportedDocument>()
+        .Name("GridDocument")
+        .Events(x => x.DataBound("expgrid_onDataBound"))
+        .Columns(columns =>
+        {
+            columns.Bound(c => c.DocumentName).Width(200).Title("Document Name");
+            columns.Bound(c => c.Comments).Width(430).Title("Comments");
+            columns.Template(@<text>@Html.ActionLink("Download", "Download", "SupportedDocument", new { id = @item.DocumentFile, area = "Broker" })</text>)
+                    .ClientTemplate(Html.ActionLink("Download", "Download", "SupportedDocument", new { Id = "#= DocumentFile #", area = "Broker" }, null).ToString()).Width(120).Title("Download");
+            columns.Bound(c => c.CreatedAt).EditorTemplateName("Date").Format("{0:MM/dd/yyyy}").Width(120).Title("Uploaded Date");
+            columns.Template(@<text>@Html.ActionLink("Delete", "SupportedDocumentsDelete", "SupportedDocument", new { id = @item.Id, area = "Broker" })</text>)
+                    .ClientTemplate(Html.ActionLink("Delete", "SupportedDocumentsDelete", "SupportedDocument", new { Id = "#= Id #", area = "Broker" }, new { onclick = "deleteConfirmation(event,'#=DocumentName#','#=Comments#');" }).ToString()).Width(80).Title("Delete");
+        })
+        .HtmlAttributes(new { style = "height: 385px;" })
+        .Scrollable()
+        .Sortable()
+        .Filterable()
+        .Resizable(resizable => resizable.Columns(true))
+        .Reorderable(reorderable => reorderable.Columns(true))
+        .Pageable(pageable => pageable.Refresh(true).PageSizes(true).ButtonCount(5))
+        .DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("EditingPopup_Read", "SupportedDocument", new { name = "test" })).PageSize(20))
+)
+
+<script>
+
+    function expgrid_onDataBound(arg) {
+        //$(".del").click(function () {
+        //    return false;
+        //});
+        if ($("#IsBlockChainSaved").prop('checked') == true) {
+            // visibility:hidden; return false;
+            $('.finddel').each(function () {
+                $(this).find('finddel').addClass('.del');
+            });
+        }
+    }
+
+
+    function deleteConfirmation(event, docName, Comments) {
+        debugger;
+        if ($("#IsBlockChainSaved").prop('checked') == true) {
+            alert("Your documents is already saved in blockchain, you cannot delete it.");
+            event.preventDefault();
+            return false;
+        }
+        var r = confirm("Do you want to delete " + docName + " (" + Comments +") "+" document?");
+        if (r == true) {
+            //do nothing
+        } else {
+            event.preventDefault();
+        }
+    }
+
+    $(document).ready(function () {
+        if ($("#IsBlockChainSaved").prop('checked') == true) {
+            $("#FileNo").attr("disabled", "disabled");
+            $("#DocumentName").attr("disabled", "disabled");
+            $("#Comments").attr("disabled", "disabled");
+            $("#IsBlockChainSaved").attr("disabled", "disabled");
+            $("#fileUpload").attr("disabled", "disabled");
+
+            $("a.del").attr("disabled", "disabled");
+            $('a.del').click(function () { return false; });
+            $(':input[type="submit"]').prop('disabled', true);
+
+        }
+    });
+
+</script>

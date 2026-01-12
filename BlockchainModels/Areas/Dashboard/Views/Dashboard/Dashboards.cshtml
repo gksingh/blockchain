@@ -1,0 +1,191 @@
+﻿
+@{
+    ViewBag.Title = "Dashboards";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="mainpanel">
+    <div class="pageheader">
+        <div class="media">
+            <div class="pageicon pull-left">
+                <i class="fa fa-home"></i>
+            </div>
+            <div class="media-body">
+                <ul class="breadcrumb">
+                    <li><a href="#"><i class="glyphicon glyphicon-home"></i></a></li>
+                    <li>Overview</li>
+                </ul>
+                <h4>Overview</h4>
+            </div>
+        </div><!-- media -->
+    </div><!-- pageheader -->
+
+    <div class="contentpanel">
+        <div class="row row-stat">
+            <div class="col-md-4">
+                <div class="panel panel-danger-head noborder">
+                    <div class="panel-heading noborder">
+                        <div class="panel-btns">
+                            <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="Close Panel"><i class="fa fa-times"></i></a>
+                        </div><!-- panel-btns -->
+                        <div class="panel-icon"><i class="fa fa-paw"></i></div>
+                        <div class="media-body">
+                            <h5 class="md-title nomargin"> Total #Borrowers</h5>
+                            <h1 class="mt5">@ViewBag.TotalBorrowers </h1>
+                        </div><!-- media-body -->
+                        <hr>
+                        <div class="clearfix mt20">
+                            <div class="pull-left">
+                                <h5 class="md-title nomargin">Static #Borrowers</h5>
+                                <h4 class="nomargin">@ViewBag.StaticBorrowers</h4>
+                            </div>
+                            <div class="pull-right">
+                                <h5 class="md-title nomargin">Block #Borrowers</h5>
+                                <h4 class="nomargin">@ViewBag.BlockBorrowers</h4>
+                            </div>
+                        </div>
+
+                    </div><!-- panel-body -->
+                </div><!-- panel -->
+            </div><!-- col-md-4 -->
+
+            <div class="col-md-4">
+                <div class="panel panel-primary noborder">
+                    <div class="panel-heading noborder">
+                        <div class="panel-btns">
+                            <a href="#" class="panel-close tooltips" data-toggle="tooltip" title="Close Panel"><i class="fa fa-times"></i></a>
+                        </div><!-- panel-btns -->
+                        <div class="panel-icon"><i class="fa  fa-building-o"></i></div>
+                        <div class="media-body">
+                            <h5 class="md-title nomargin">Total #Property</h5>
+                            <h1 class="mt5">@ViewBag.TotalProperty</h1>
+                        </div><!-- media-body -->
+                        <hr>
+                        <div class="clearfix mt20">
+                            <div class="pull-left">
+                                <h5 class="md-title nomargin">Static #Property</h5>
+                                <h4 class="nomargin">@ViewBag.StaticProperty</h4>
+                            </div>
+                            <div class="pull-right">
+                                <h5 class="md-title nomargin">Block #Property</h5>
+                                <h4 class="nomargin">@ViewBag.BlockProperty</h4>
+                            </div>
+                        </div>
+
+                    </div><!-- panel-body -->
+                </div><!-- panel -->
+            </div><!-- col-md-4 -->
+
+            <div class="col-md-4">
+                <div class="panel panel-dark noborder">
+                    <div class="panel-heading noborder">
+                        <div class="panel-btns">
+                            <a href="#" class="panel-close tooltips" data-toggle="tooltip" data-placement="left" title="Close Panel"><i class="fa fa-times"></i></a>
+                        </div><!-- panel-btns -->
+                        <div class="panel-icon"><i class="fa  fa-chain"></i></div>
+                        <div class="media-body">
+                            <h5 class="md-title nomargin">Total #Blocks</h5>
+                            <h1 class="mt5"> @ViewBag.TotalBlock </h1>
+                        </div><!-- media-body -->
+                        <hr>
+                        <div class="clearfix mt20">
+                            <div class="pull-left">
+                                <h5 class="md-title nomargin"> &nbsp; </h5>
+                                <h4 class="nomargin">&nbsp; </h4>
+                            </div>
+                            <div class="pull-right">
+                                <h5 class="md-title nomargin"> &nbsp;</h5>
+                                <h4 class="nomargin"> &nbsp;</h4>
+                            </div>
+                        </div>
+
+                    </div><!-- panel-body -->
+                </div><!-- panel -->
+            </div><!-- col-md-4 -->
+        </div><!-- row -->
+
+       
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="panel panel-default">
+                    <div class="panel-body padding15">
+                        <h5 class="md-title mt0 mb10">BORROWERS Statistics</h5>
+                        <div id="basicFlotLegend" class="flotLegend"></div>
+                        <div id="basicflot" class="flotChart"></div>
+                    </div><!-- panel-body -->
+                    <div class="panel-footer">
+                        <div class="tinystat pull-left">
+                            <div id="sparkline" class="chart mt5"></div>
+                            <div class="datainfo">
+                                <span class="text-muted">Average</span>
+                                <h4></h4>
+                            </div>
+                        </div><!-- tinystat -->
+                        <div class="tinystat pull-right">
+                            <div id="sparkline2" class="chart mt5"></div>
+                            <div class="datainfo">
+                                <span class="text-muted">Total</span>
+                                <h4></h4>
+                            </div>
+                        </div><!-- tinystat -->
+                    </div><!-- panel-footer -->
+                </div><!-- panel -->
+            </div>
+
+            <div class="col-md-4">
+                <div class="panel panel-default">
+                    <div class="panel-body padding15">
+                        <h5 class="md-title mt0 mb10">PROPERTY Visitors</h5>
+                        <div id="basicFlotLegend2" class="flotLegend"></div>
+                        <div id="basicflot2" class="flotChart"></div>
+                    </div><!-- panel-body -->
+                    <div class="panel-footer">
+                        <div class="tinystat pull-left">
+                            <div id="sparkline3" class="chart mt5"></div>
+                            <div class="datainfo">
+                                <span class="text-muted">Average</span>
+                                <h4></h4>
+                            </div>
+                        </div><!-- tinystat -->
+                        <div class="tinystat pull-right">
+                            <div id="sparkline4" class="chart mt5"></div>
+                            <div class="datainfo">
+                                <span class="text-muted">Total</span>
+                                <h4></h4>
+                            </div>
+                        </div><!-- tinystat -->
+                    </div><!-- panel-footer -->
+                </div><!-- panel -->
+            </div>
+
+            <div class="col-md-4">
+                <div class="panel panel-default">
+                    <div class="panel-body padding15">
+                        <h5 class="md-title mt0 mb10">BLOCKS Impressions</h5>
+                        <div id="basicFlotLegend3" class="flotLegend"></div>
+                        <div id="basicflot3" class="flotChart"></div>
+                    </div><!-- panel-body -->
+                    <div class="panel-footer">
+                        <div class="tinystat pull-left">
+                            <div id="sparkline5" class="chart mt5"></div>
+                            <div class="datainfo">
+                                <span class="text-muted">Average</span>
+                                <h4></h4>
+                            </div>
+                        </div><!-- tinystat -->
+                        <div class="tinystat pull-right">
+                            <div id="sparkline6" class="chart mt5"></div>
+                            <div class="datainfo">
+                                <span class="text-muted">Total</span>
+                                <h4></h4>
+                            </div>
+                        </div><!-- tinystat -->
+                    </div><!-- panel-footer -->
+                </div><!-- panel -->
+            </div>
+
+        </div><!-- row -->
+        </div>
+</div>
+
+        <script src="~/Scripts/js/dashboard.js"></script>
